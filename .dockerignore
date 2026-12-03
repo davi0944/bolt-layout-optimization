@@ -1,0 +1,5 @@
+.git
+tmp
+build
+results
+*.tar.gz

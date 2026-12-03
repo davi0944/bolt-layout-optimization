@@ -1,0 +1,83 @@
+import argparse,hashlib,json,os,platform,random,statistics,subprocess,time
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'workloads'))
+from generate import generate
+
+def run(cmd,log=None):
+    p=subprocess.run([str(x) for x in cmd],text=True,capture_output=True)
+    if log:Path(log).write_text(p.stdout+p.stderr)
+    if p.returncode:raise RuntimeError(f'{cmd}: {p.stdout}\n{p.stderr}')
+    return p.stdout
+
+def text_hash(binary,out):
+    run(['objcopy','--dump-section',f'.text={out}',binary])
+    return hashlib.sha256(Path(out).read_bytes()).hexdigest()
+
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument('--out',default='results');a=ap.parse_args()
+    out=Path(a.out).resolve();out.mkdir(parents=True,exist_ok=True)
+    if (out/'raw.jsonl').exists():raise RuntimeError('Use a fresh output directory')
+    build=out/'work';build.mkdir()
+    cpus=sorted(os.sched_getaffinity(0));os.sched_setaffinity(0,{cpus[0]})
+    stock=Path('/opt/bolt/llvm-bolt-stock');patched=Path('/opt/bolt/llvm-bolt-budget')
+    env=dict(platform=platform.platform(),cpu=Path('/proc/cpuinfo').read_text(),affinity=[cpus[0]],
+             stock=run([stock,'--version']),patched=run([patched,'--version']),
+             llvm_revision=Path('LLVM_REVISION').read_text().strip(),ai_assisted=True)
+    (out/'environment.json').write_text(json.dumps(env,indent=2))
+    generate(build/'dispatch.c')
+    binary=build/'dispatch'
+    run(['clang','-O2','-g','-fno-pie','-no-pie','-fno-vectorize','-fno-slp-vectorize',
+         '-Wl,--emit-relocs',build/'dispatch.c','-o',binary],out/'compile.log')
+    common=['-reorder-blocks=ext-tsp','-reorder-functions=none','-align-functions=1',
+            '-align-blocks','-block-alignment=64','-align-blocks-threshold=1']
+    cases=[('skew',0),('uniform',1),('single',2)]
+    summary=[];checks=[]
+    for label,mode in cases:
+        profile=build/f'{label}.fdata';inst=build/f'{label}.inst'
+        run([stock,binary,'-instrument',f'-instrumentation-file={profile}','-o',inst],out/f'{label}-instrument.log')
+        run([inst,mode,50000],out/f'{label}-training.log')
+        assert profile.exists(),profile
+        variants={}
+        for name,tool,extra in [('stock',stock,[]),('disabled',patched,['-align-blocks-budget-percent=0']),
+                                ('budget',patched,['-align-blocks-budget-percent=8'])]:
+            dest=build/f'{label}.{name}'
+            run([tool,binary,f'-data={profile}','-o',dest,*common,*extra],out/f'{label}-{name}.log')
+            variants[name]=dest
+        # A disabled option must leave emitted machine code unchanged.
+        hashes={n:text_hash(b,build/f'{label}.{n}.text') for n,b in variants.items()}
+        assert hashes['stock']==hashes['disabled'],'disabled option changed .text'
+        checks.append(dict(case=label,check='disabled_text_identity',passed=True,hashes=hashes))
+        for iterations in [0,1,17,10000]:
+            expected=run([binary,mode,iterations])
+            for name,b in variants.items():
+                assert run([b,mode,iterations])==expected,(label,name,iterations)
+                checks.append(dict(case=label,check='output',variant=name,iterations=iterations,passed=True))
+        trials=[n for n in variants for _ in range(11)];random.Random(7).shuffle(trials)
+        times={n:[] for n in variants}
+        expected=run([binary,mode,150000])
+        for name in variants:run([variants[name],mode,150000])
+        for name in trials:
+            t=time.perf_counter();result=run([variants[name],mode,150000]);elapsed=time.perf_counter()-t
+            assert result==expected
+            times[name].append(elapsed)
+            with (out/'raw.jsonl').open('a') as f:f.write(json.dumps(dict(case=label,variant=name,wall_s=elapsed,verified=True))+'\n')
+        base=statistics.median(times['stock'])
+        for name,vals in times.items():
+            summary.append(dict(case=label,variant=name,median_s=statistics.median(vals),min_s=min(vals),max_s=max(vals),
+                                speedup=base/statistics.median(vals),repeats=len(vals),text_bytes=(build/f'{label}.{name}.text').stat().st_size))
+        print(label,summary[-3:],flush=True)
+    # Profile absent and align-blocks off are unconditional no-op controls.
+    for control,args in [('no_profile',common),('alignment_off',['-align-blocks=false'])]:
+        hs=[]
+        for n,tool,extra in [('stock',stock,[]),('budget',patched,['-align-blocks-budget-percent=8'])]:
+            dest=build/f'{control}.{n}'
+            run([tool,binary,'-o',dest,*args,*extra],out/f'{control}-{n}.log')
+            hs.append(text_hash(dest,build/f'{control}.{n}.text'))
+        assert hs[0]==hs[1],control
+        checks.append(dict(case=control,check='text_identity',passed=True,sha256=hs[0]))
+    (out/'summary.json').write_text(json.dumps(summary,indent=2))
+    (out/'verification.json').write_text(json.dumps(checks,indent=2))
+    print('All checks passed',flush=True)
+
+if __name__=='__main__':main()

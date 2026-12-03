@@ -1,0 +1,101 @@
+--- a/bolt/lib/Passes/Aligner.cpp
++++ b/bolt/lib/Passes/Aligner.cpp
+@@ -12,6 +12,8 @@
+ 
+ #include "bolt/Passes/Aligner.h"
+ #include "bolt/Core/ParallelUtilities.h"
++#include "bolt/Utils/CommandLineOpts.h"
++#include "llvm/ADT/STLExtras.h"
+ 
+ #define DEBUG_TYPE "bolt-aligner"
+ 
+@@ -73,6 +75,17 @@
+ 
+   const uint64_t FuncCount =
+       std::max<uint64_t>(1, Function.getKnownExecutionCount());
++  struct Candidate {
++    BinaryBasicBlock *BB;
++    uint64_t Count;
++    uint64_t MaxBytes;
++  };
++  SmallVector<Candidate, 16> Candidates;
++  uint64_t FunctionBytes = 0;
++  if (opts::AlignBlocksBudgetPercent)
++    for (const BinaryBasicBlock &BB : Function)
++      FunctionBytes += BC.computeCodeSize(BB.begin(), BB.end(), Emitter);
++
+   BinaryBasicBlock *PrevBB = nullptr;
+   for (BinaryBasicBlock *BB : Function.getLayout().blocks()) {
+     uint64_t Count = BB->getKnownExecutionCount();
+@@ -99,6 +112,45 @@
+     if (BC.AlignBlocksMinSize && BlockSize < BC.AlignBlocksMinSize)
+       continue;
+ 
++    Candidates.push_back({BB, Count, BytesToUse});
++  }
++
++  // Budget only changes sufficiently large, oversubscribed functions.
++  // Every rejected case keeps the original candidate set and order.
++  if (opts::AlignBlocksBudgetPercent && FunctionBytes >= 256) {
++    const uint64_t Budget = (FunctionBytes / 100) *
++        std::min<unsigned>(100, opts::AlignBlocksBudgetPercent) +
++        (FunctionBytes % 100) *
++        std::min<unsigned>(100, opts::AlignBlocksBudgetPercent) / 100;
++    uint64_t Requested = 0;
++    for (const Candidate &C : Candidates)
++      Requested += C.MaxBytes;
++    uint64_t Hottest = 0;
++    uint64_t TotalCount = 0;
++    for (const Candidate &C : Candidates) {
++      Hottest = std::max(Hottest, C.Count);
++      TotalCount += C.Count;
++    }
++    // A diffuse profile has no clear alignment priority. Retain stock behavior.
++    const bool Concentrated = TotalCount &&
++        Hottest >= TotalCount / 2 + TotalCount % 2;
++    if (Requested > Budget && Candidates.size() >= 4 && Concentrated) {
++      llvm::stable_sort(Candidates, [](const Candidate &A, const Candidate &B) {
++        return A.Count > B.Count;
++      });
++      uint64_t Used = 0;
++      llvm::erase_if(Candidates, [&](const Candidate &C) {
++        if (C.MaxBytes > Budget - Used)
++          return true;
++        Used += C.MaxBytes;
++        return false;
++      });
++    }
++  }
++
++  for (const Candidate &C : Candidates) {
++    BinaryBasicBlock *BB = C.BB;
++    const uint64_t BytesToUse = C.MaxBytes;
+     BB->setAlignment(BC.BlockAlignment);
+     BB->setAlignmentMaxBytes(BytesToUse);
+ 
+--- a/bolt/lib/Utils/CommandLineOpts.cpp
++++ b/bolt/lib/Utils/CommandLineOpts.cpp
+@@ -53,6 +53,12 @@
+ 
+ cl::opt<bool> AlignBlocks("align-blocks", cl::desc("align basic blocks"),
+                           cl::cat(BoltOptCategory));
++
++cl::opt<unsigned> AlignBlocksBudgetPercent(
++    "align-blocks-budget-percent",
++    cl::desc("Cap cumulative worst-case block padding as a percentage of "
++             "function code size (0 disables; values above 100 use 100)"),
++    cl::init(0), cl::cat(BoltOptCategory));
+ 
+ cl::opt<unsigned> AlignBlocksMinSize(
+     "align-blocks-min-size",
+--- a/bolt/include/bolt/Utils/CommandLineOpts.h
++++ b/bolt/include/bolt/Utils/CommandLineOpts.h
+@@ -66,6 +66,8 @@
+ 
+ extern HeatmapModeKind HeatmapMode;
+ extern bool BinaryAnalysisMode;
++
++extern llvm::cl::opt<unsigned> AlignBlocksBudgetPercent;
+ 
+ extern llvm::cl::OptionCategory BoltCategory;
+ extern llvm::cl::OptionCategory BoltDiffCategory;

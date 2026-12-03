@@ -1,0 +1,31 @@
+name: Build BOLT and run experiments
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', 'README.md', 'results/**']
+  workflow_dispatch:
+jobs:
+  experiment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build stock and patched BOLT in Docker
+        run: docker build --build-arg JOBS=2 -t bolt-budget:course .
+      - name: Run correctness and randomized timing experiments
+        run: |
+          mkdir -p results
+          docker run --rm -v "$PWD/results:/results" bolt-budget:course
+      - name: Export runnable Docker image
+        if: success()
+        run: docker save bolt-budget:course | gzip -1 > bolt-budget-docker.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bolt-budget-delivery
+          path: |
+            results/
+            bolt-budget-docker.tar.gz
+          retention-days: 14
