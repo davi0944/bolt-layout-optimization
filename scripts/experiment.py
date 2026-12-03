@@ -29,7 +29,7 @@ def main():
     binary=build/'dispatch'
     run(['clang','-O2','-g','-fno-pie','-no-pie','-fno-vectorize','-fno-slp-vectorize',
          '-Wl,--emit-relocs',build/'dispatch.c','-o',binary],out/'compile.log')
-    common=['-reorder-blocks=ext-tsp','-reorder-functions=none','-align-functions=1',
+    common=['-debug-only=bolt-aligner','-reorder-blocks=ext-tsp','-reorder-functions=none','-align-functions=1',
             '-align-blocks','-block-alignment=64','-align-blocks-threshold=1']
     cases=[('skew',0),('uniform',1),('single',2)]
     summary=[];checks=[]
@@ -48,6 +48,9 @@ def main():
         hashes={n:text_hash(b,build/f'{label}.{n}.text') for n,b in variants.items()}
         assert hashes['stock']==hashes['disabled'],'disabled option changed .text'
         checks.append(dict(case=label,check='disabled_text_identity',passed=True,hashes=hashes))
+        if label == 'skew':
+            assert hashes['stock'] != hashes['budget'], 'skew did not trigger a machine-code change'
+            assert 'budget pruned' in (out/f'{label}-budget.log').read_text(), 'no budget filtering logged'
         for iterations in [0,1,17,10000]:
             expected=run([binary,mode,iterations])
             for name,b in variants.items():

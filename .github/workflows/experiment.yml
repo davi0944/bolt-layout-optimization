@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths-ignore: ['docs/**', 'README.md', 'results/**']
   workflow_dispatch:
+concurrency:
+  group: bolt-course
+  cancel-in-progress: true
 jobs:
   experiment:
     runs-on: ubuntu-24.04
@@ -12,8 +15,16 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
       - name: Build stock and patched BOLT in Docker
-        run: docker build --build-arg JOBS=2 -t bolt-budget:course .
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: bolt-budget:course
+          build-args: JOBS=2
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
       - name: Run correctness and randomized timing experiments
         run: |
           mkdir -p results

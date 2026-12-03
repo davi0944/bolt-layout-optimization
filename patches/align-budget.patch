@@ -27,7 +27,7 @@
    BinaryBasicBlock *PrevBB = nullptr;
    for (BinaryBasicBlock *BB : Function.getLayout().blocks()) {
      uint64_t Count = BB->getKnownExecutionCount();
-@@ -99,6 +112,45 @@
+@@ -99,6 +112,55 @@
      if (BC.AlignBlocksMinSize && BlockSize < BC.AlignBlocksMinSize)
        continue;
  
@@ -50,13 +50,20 @@
 +      Hottest = std::max(Hottest, C.Count);
 +      TotalCount += C.Count;
 +    }
-+    // A diffuse profile has no clear alignment priority. Retain stock behavior.
++    // Loop headers can be as hot as the dominant dispatch target. Measure
++    // concentration over the heavy set instead of requiring a single winner.
++    const uint64_t HeavyThreshold = Hottest / 4 + (Hottest % 4 != 0);
++    uint64_t HeavyCount = 0;
++    for (const Candidate &C : Candidates)
++      if (C.Count >= HeavyThreshold)
++        HeavyCount += C.Count;
 +    const bool Concentrated = TotalCount &&
-+        Hottest >= TotalCount / 2 + TotalCount % 2;
++        HeavyCount >= TotalCount - TotalCount / 5;
 +    if (Requested > Budget && Candidates.size() >= 4 && Concentrated) {
 +      llvm::stable_sort(Candidates, [](const Candidate &A, const Candidate &B) {
 +        return A.Count > B.Count;
 +      });
++      const size_t Before = Candidates.size();
 +      uint64_t Used = 0;
 +      llvm::erase_if(Candidates, [&](const Candidate &C) {
 +        if (C.MaxBytes > Budget - Used)
@@ -64,6 +71,9 @@
 +        Used += C.MaxBytes;
 +        return false;
 +      });
++      LLVM_DEBUG(dbgs() << "BOLT-DEBUG: budget pruned "
++                        << (Before - Candidates.size()) << " candidates in "
++                        << Function.getPrintName() << "\n");
 +    }
 +  }
 +
