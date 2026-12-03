@@ -1,0 +1,9 @@
+{
+  "repo": "davi0944/bolt-layout-optimization",
+  "llvm_revision": "08c4bb56749a314ddfa966f3addc5b93a2a0c965",
+  "ci_run_id": 47072566575,
+  "ci_commit": "a0c6dc3cccab11f625ea898c18007ac389b11f29",
+  "status": "build_running",
+  "results_claimed": false,
+  "note": "Local Windows has no WSL distribution, Docker or active hypervisor; Linux Docker build and experiments run in GitHub Actions."
+}
