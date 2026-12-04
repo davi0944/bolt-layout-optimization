@@ -35,6 +35,14 @@ jobs:
         run: |
           mkdir -p results
           docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/results:/results" bolt-budget:course
+      - name: Diagnose failed stock output on runner
+        if: failure()
+        run: |
+          if [ -f results/work/skew.stock ]; then
+            command -v gdb || (sudo apt-get update && sudo apt-get install -y gdb)
+            gdb -batch -ex run -ex bt -ex 'x/12i $pc' -ex 'info registers' --args results/work/skew.stock 0 0 > results/crash-diagnostic.log 2>&1 || true
+            cat results/crash-diagnostic.log
+          fi
       - name: Export runnable Docker image
         if: success()
         run: docker save bolt-budget:course | gzip -1 > bolt-budget-docker.tar.gz

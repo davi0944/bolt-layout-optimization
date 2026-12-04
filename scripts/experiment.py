@@ -8,9 +8,6 @@ def run(cmd,log=None):
     p=subprocess.run([str(x) for x in cmd],text=True,capture_output=True,timeout=180)
     if log:Path(log).write_text(p.stdout+p.stderr)
     if p.returncode:
-        if str(cmd[0]).startswith('/results/work/'):
-            diagnostic=subprocess.run(['gdb','-batch','-ex','run','-ex','bt','-ex','x/12i $pc','-ex','info registers','--args',*[str(x) for x in cmd]],text=True,capture_output=True,timeout=60)
-            Path('/results/crash-diagnostic.log').write_text(diagnostic.stdout+diagnostic.stderr)
         raise RuntimeError(f'{cmd} exited {p.returncode}: {p.stdout}\n{p.stderr}')
     return p.stdout
 
