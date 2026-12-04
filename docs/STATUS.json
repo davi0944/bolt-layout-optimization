@@ -3,11 +3,29 @@
   "llvm_revision": "08c4bb56749a314ddfa966f3addc5b93a2a0c965",
   "ci_run_id": 47075030867,
   "ci_commit": "e341f765409a80225c354fdbf659849c1ae1f82f",
-  "status": "build_running",
+  "status": "resumed",
   "results_claimed": false,
   "note": "Local Windows has no WSL distribution, Docker or active hypervisor; Linux Docker build and experiments run in GitHub Actions.",
   "ci_job_id": 144143922021,
   "report_builder": "scripts/build_report.py",
   "docx_requires_completed_results": true,
-  "guard": "heavy-set >=80%, per-heavy-block >=25% of max"
+  "guard": "heavy-set >=80%, per-heavy-block >=25% of max",
+  "local_patch_apply_check": true,
+  "local_diff_whitespace_check": true,
+  "local_python_syntax_checks": true,
+  "baseline_build_steps": 2123,
+  "last_observed_completed_steps": 499,
+  "report_status": "builder ready; requires real results",
+  "next_steps": [
+    "finish stock build and patched build",
+    "run experimental and no-op checks",
+    "download image and full raw data",
+    "audit ELF section content/address/size and medians",
+    "write measured conclusions and render Word report without headers/footers",
+    "package patch, image, code and report"
+  ],
+  "pending_incremental_build": "Hardened zero-cost alignment/overflow boundaries, additional no-op controls and distribution shift, workload 128 functions/70% hot; do not mix with current cache-building run using 24 functions/90% hot.",
+  "ci_status": "restarting",
+  "resume_note": "Current source hardening and expanded experiments remain local and uncommitted. GitHub main is 1e98e5a, CI source was e341f76. Full LLVM build was cancelled before experiments; no verified performance results or final Docker image exist. Resume by reviewing git diff and restarting/caching the baseline build, then complete incremental build, experiments, artifact download/audit, report and packaging.",
+  "tool_build_optimization": "O0; workload O2"
 }

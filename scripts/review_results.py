@@ -22,15 +22,15 @@ def main():
     raw=[json.loads(x) for x in (root/'raw.jsonl').read_text().splitlines()]
     summary=json.loads((root/'summary.json').read_text())
     checks=json.loads((root/'verification.json').read_text())
-    assert len(raw)==99 and len(summary)==9
+    assert len(raw)==132 and len(summary)==12
     assert all(x['verified'] for x in raw) and all(x['passed'] for x in checks)
     for row in summary:
         samples=[x['wall_s'] for x in raw if x['case']==row['case'] and x['variant']==row['variant']]
         assert len(samples)==row['repeats']==11
         assert abs(statistics.median(samples)-row['median_s'])<1e-12
     identities=[]
-    for case in ['skew','uniform','single','no_profile','alignment_off']:
-        variants=['stock','disabled'] if case in ['skew','uniform','single'] else ['stock','budget']
+    for case in ['skew','uniform','single','shifted_uniform','no_profile','alignment_off','under_budget','small_function']:
+        variants=['stock','disabled'] if case in ['skew','uniform','single','shifted_uniform'] else ['stock','budget']
         info=[]
         for variant in variants:
             binary=root/'work'/f'{case}.{variant}'
@@ -40,7 +40,7 @@ def main():
         assert info[0]==info[1],(case,info)
         identities.append(dict(case=case,address=info[0][0],size=info[0][1],sha256=info[0][2],passed=True))
     output=dict(raw_count=len(raw),summary_groups=len(summary),layout_identities=identities,
-                checksum_scope='stock vs disabled for measured cases; stock vs enabled for no-profile/align-off',
+                checksum_scope='stock vs disabled for measured cases; stock vs enabled for no-profile/align-off/under-budget/small-function',
                 note='Identical text bytes, address and size; not whole-file identity or universal semantic proof.')
     (root/'audit.json').write_text(json.dumps(output,indent=2))
     print(json.dumps(output,indent=2))

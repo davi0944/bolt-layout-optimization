@@ -1,15 +1,16 @@
 --- a/bolt/lib/Passes/Aligner.cpp
 +++ b/bolt/lib/Passes/Aligner.cpp
-@@ -12,6 +12,8 @@
+@@ -12,6 +12,9 @@
  
  #include "bolt/Passes/Aligner.h"
  #include "bolt/Core/ParallelUtilities.h"
 +#include "bolt/Utils/CommandLineOpts.h"
 +#include "llvm/ADT/STLExtras.h"
++#include <limits>
  
  #define DEBUG_TYPE "bolt-aligner"
  
-@@ -73,6 +75,17 @@
+@@ -73,6 +76,17 @@
  
    const uint64_t FuncCount =
        std::max<uint64_t>(1, Function.getKnownExecutionCount());
@@ -27,7 +28,7 @@
    BinaryBasicBlock *PrevBB = nullptr;
    for (BinaryBasicBlock *BB : Function.getLayout().blocks()) {
      uint64_t Count = BB->getKnownExecutionCount();
-@@ -99,6 +112,55 @@
+@@ -99,6 +113,65 @@
      if (BC.AlignBlocksMinSize && BlockSize < BC.AlignBlocksMinSize)
        continue;
  
@@ -41,12 +42,20 @@
 +        std::min<unsigned>(100, opts::AlignBlocksBudgetPercent) +
 +        (FunctionBytes % 100) *
 +        std::min<unsigned>(100, opts::AlignBlocksBudgetPercent) / 100;
++    // MC interprets MaxBytes==0 as unrestricted alignment, not zero cost.
++    const auto PaddingCost = [&](const Candidate &C) -> uint64_t {
++      return C.MaxBytes ? C.MaxBytes : BC.BlockAlignment - 1;
++    };
 +    uint64_t Requested = 0;
 +    for (const Candidate &C : Candidates)
-+      Requested += C.MaxBytes;
++      Requested += PaddingCost(C);
 +    uint64_t Hottest = 0;
 +    uint64_t TotalCount = 0;
 +    for (const Candidate &C : Candidates) {
++      if (C.Count > std::numeric_limits<uint64_t>::max() - TotalCount) {
++        TotalCount = 0; // Reject an overflowing profile without changing layout.
++        break;
++      }
 +      Hottest = std::max(Hottest, C.Count);
 +      TotalCount += C.Count;
 +    }
@@ -54,9 +63,10 @@
 +    // concentration over the heavy set instead of requiring a single winner.
 +    const uint64_t HeavyThreshold = Hottest / 4 + (Hottest % 4 != 0);
 +    uint64_t HeavyCount = 0;
-+    for (const Candidate &C : Candidates)
-+      if (C.Count >= HeavyThreshold)
-+        HeavyCount += C.Count;
++    if (TotalCount)
++      for (const Candidate &C : Candidates)
++        if (C.Count >= HeavyThreshold)
++          HeavyCount += C.Count;
 +    const bool Concentrated = TotalCount &&
 +        HeavyCount >= TotalCount - TotalCount / 5;
 +    if (Requested > Budget && Candidates.size() >= 4 && Concentrated) {
@@ -66,9 +76,10 @@
 +      const size_t Before = Candidates.size();
 +      uint64_t Used = 0;
 +      llvm::erase_if(Candidates, [&](const Candidate &C) {
-+        if (C.MaxBytes > Budget - Used)
++        const uint64_t Cost = PaddingCost(C);
++        if (Cost > Budget - Used)
 +          return true;
-+        Used += C.MaxBytes;
++        Used += Cost;
 +        return false;
 +      });
 +      LLVM_DEBUG(dbgs() << "BOLT-DEBUG: budget pruned "

@@ -64,7 +64,7 @@ def main():
     d.add_paragraph('系统：'+env['platform']+'；固定亲和性：'+str(env['affinity'])+'；LLVM 提交：'+env['llvm_revision']+'。完整 CPU 信息与工具版本保存在 environment.json。')
     d.add_paragraph('raw.jsonl 为逐次计时，verification.json 为校验记录，work/ 中保存生成源文件、profile、优化后二进制及 .text 摘要；各 BOLT 调用日志保留在 results 根目录。此文档未把尚未运行的额外测试写作已经通过。')
     d.add_heading('参考资料',1)
-    for name,url in [('LLVM BOLT 官方说明','https://github.com/llvm/llvm-project/blob/'+env['llvm_revision']+'/bolt/README.md'),('固定基线 Aligner.cpp','https://github.com/llvm/llvm-project/blob/'+env['llvm_revision']+'/bolt/lib/Passes/Aligner.cpp'),('本项目源码、Docker 与实验','https://github.com/davi0944/bolt-layout-optimization')]:
+    for name,url in [('LLVM BOLT 官方说明','https://github.com/llvm/llvm-project/blob/'+env['llvm_revision']+'/bolt/README.md'),('LLVM MC 对齐参数的零值语义','https://github.com/llvm/llvm-project/blob/'+env['llvm_revision']+'/llvm/lib/MC/MCObjectStreamer.cpp'),('固定基线 Aligner.cpp','https://github.com/llvm/llvm-project/blob/'+env['llvm_revision']+'/bolt/lib/Passes/Aligner.cpp'),('本项目源码、Docker 与实验','https://github.com/davi0944/bolt-layout-optimization')]:
         p=d.add_paragraph();hyp=OxmlElement('w:hyperlink');hyp.set(qn('r:id'),p.part.relate_to(url,RT.HYPERLINK,is_external=True));r=OxmlElement('w:r');t=OxmlElement('w:t');t.text=name;r.append(t);hyp.append(r);p._p.append(hyp)
     d.core_properties.author='朱季阳';d.core_properties.title='LLVM BOLT 对齐预算优化设计与实验报告'
     out=ROOT/'output'/'documents';out.mkdir(parents=True,exist_ok=True)

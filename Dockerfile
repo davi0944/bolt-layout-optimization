@@ -6,7 +6,7 @@ ENV PATH="/opt/cmake-env/bin:${PATH}"
 WORKDIR /src
 COPY LLVM_REVISION /src/LLVM_REVISION
 RUN git init llvm-project && cd llvm-project && git remote add origin https://github.com/llvm/llvm-project.git && git fetch --depth=1 origin $(cat /src/LLVM_REVISION) && git checkout --detach FETCH_HEAD
-RUN cmake -G Ninja -S llvm-project/llvm -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE="-O1 -DNDEBUG" -DCMAKE_C_FLAGS_RELEASE="-O1 -DNDEBUG" -DLLVM_ENABLE_ASSERTIONS=ON -DLLVM_ENABLE_PROJECTS=bolt -DLLVM_TARGETS_TO_BUILD=X86 -DLLVM_USE_LINKER=lld -DLLVM_PARALLEL_LINK_JOBS=1 -DLLVM_INCLUDE_TESTS=ON
+RUN cmake -G Ninja -S llvm-project/llvm -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS_RELEASE="-O0 -DNDEBUG" -DCMAKE_C_FLAGS_RELEASE="-O0 -DNDEBUG" -DLLVM_ENABLE_ASSERTIONS=ON -DLLVM_ENABLE_PROJECTS=bolt -DLLVM_TARGETS_TO_BUILD=X86 -DLLVM_USE_LINKER=lld -DLLVM_PARALLEL_LINK_JOBS=1 -DLLVM_INCLUDE_TESTS=ON
 ARG JOBS=2
 RUN cmake --build build --target bolt --parallel ${JOBS} && mkdir -p /opt/bolt /opt/lib && cp build/lib/libbolt_rt*.a /opt/lib/ && cp build/bin/llvm-bolt /opt/bolt/llvm-bolt-stock && cp build/bin/merge-fdata /opt/bolt/
 COPY patches/ /src/patches/

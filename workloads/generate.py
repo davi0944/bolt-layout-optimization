@@ -5,7 +5,7 @@ def generate(path, functions=24, cases=128):
     lines=['#include <stdint.h>','#include <stdio.h>','#include <stdlib.h>',
            'typedef uint64_t (*Fn)(uint64_t, unsigned);']
     for f in range(functions):
-        lines.append(f'__attribute__((noinline)) uint64_t kernel{f}(uint64_t x, unsigned mode) {{ uint64_t r=x|1; for(unsigned j=0;j<64;++j) {{ r=r*UINT64_C(6364136223846793005)+1; unsigned op=(unsigned)(r>>32)%128; if(mode==2 || (mode==0 && (r>>48)%100<90)) op=0; switch(op) {{')
+        lines.append(f'__attribute__((noinline)) uint64_t kernel{f}(uint64_t x, unsigned mode) {{ uint64_t r=x|1; for(unsigned j=0;j<64;++j) {{ r=r*UINT64_C(6364136223846793005)+1; unsigned op=(unsigned)(r>>32)%128; if(mode==2 || (mode==0 && (r>>48)%100<70)) op=0; switch(op) {{')
         for c in range(cases):
             lines.append(f'case {c}:')
             for j in range(4):

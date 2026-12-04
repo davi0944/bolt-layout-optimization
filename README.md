@@ -21,11 +21,11 @@ docker run --rm -v "$PWD/results-local:/results" bolt-budget:course
 docker save bolt-budget:course | gzip > bolt-budget-docker.tar.gz
 ```
 
-BOLT 工具本身以 -O1 构建以控制编译成本；被测 C 负载仍以 -O2 编译，计时不包括 BOLT 优化工具的运行。
+BOLT 工具本身以 -O0 构建以控制编译成本；被测 C 负载仍以 -O2 编译，计时不包括 BOLT 优化工具的运行。
 
 镜像包含未修改与修改后的 llvm-bolt、源代码 patch、负载生成器和测试脚本。首次构建需要联网下载 LLVM 源码与 Ubuntu 软件包；构建需数十分钟，建议至少 16 GiB 内存与 25 GiB 可用空间。Linux x86-64 实验；不要求 perf 权限，profile 用 BOLT 插桩采集。
 
-实验比较 stock、patched 选项关闭、patched 预算 8% 三种二进制；随机交错计时，每组 11 次并核对输出。检查 disabled 与 stock 的 `.text` 哈希，以及无 profile、未开启块对齐条件下开启选项的 `.text` 等同性。容器保存原始计时、汇总、校验、profile、输出二进制和日志。计时包含进程启动，不能当作只测内核的结果。
+正式实验生成 128 个函数，每函数 128 个操作分支，每次调用执行 64 个内部操作；偏斜模式约 70% 选择操作 0。实验比较 stock、patched 选项关闭、patched 预算 8% 三种二进制，覆盖偏斜、均匀、单操作及偏斜训练后均匀执行的分布漂移；随机交错计时，每组 11 次并核对输出。检查 disabled 与 stock 的 `.text` 哈希，以及无 profile、未开启块对齐、未超预算、小函数条件下开启选项的 `.text` 等同性。容器保存原始计时、汇总、校验、profile、输出二进制和日志。计时包含进程启动，不能当作只测内核的结果。
 
 GitHub Actions 工作流负责构建、运行并导出镜像 artifact。artifact 目前保留 14 天；最终交付须下载留存，不能只交会过期的链接。
 
