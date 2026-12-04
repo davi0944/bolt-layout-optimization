@@ -1,4 +1,4 @@
-import argparse,hashlib,json,os,platform,random,statistics,subprocess,time
+import argparse,hashlib,json,os,platform,random,statistics,struct,subprocess,time
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'workloads'))
@@ -12,8 +12,20 @@ def run(cmd,log=None):
     return p.stdout
 
 def text_hash(binary,out):
-    run(['objcopy','--dump-section',f'.text={out}',binary])
-    return hashlib.sha256(Path(out).read_bytes()).hexdigest()
+    # objcopy rewrites its input when no output ELF is supplied. Read directly:
+    # post-BOLT ELF program headers must remain exactly as emitted by BOLT.
+    data=Path(binary).read_bytes()
+    assert data[:6]==b'\x7fELF\x02\x01'
+    header=struct.unpack_from('<16sHHIQQQIHHHHHH',data)
+    sections=[struct.unpack_from('<IIQQQQIIQQ',data,header[6]+i*header[11]) for i in range(header[12])]
+    names_section=sections[header[13]]
+    names=data[names_section[4]:names_section[4]+names_section[5]]
+    for section in sections:
+        if names[section[0]:].split(b'\0',1)[0]==b'.text':
+            content=data[section[4]:section[4]+section[5]]
+            Path(out).write_bytes(content)
+            return hashlib.sha256(content).hexdigest()
+    raise AssertionError('Missing .text')
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--out',default='results');ap.add_argument('--functions',type=int,default=128);a=ap.parse_args()
@@ -49,6 +61,8 @@ def main():
             run([tool,binary,f'-data={profile}','-o',dest,*common,*extra],out/f'{label}-{name}.log')
             variants[name]=dest
         # A disabled option must leave emitted machine code unchanged.
+        expected=run([binary,mode,0])
+        for b in variants.values():assert run([b,mode,0])==expected
         hashes={n:text_hash(b,build/f'{label}.{n}.text') for n,b in variants.items()}
         assert hashes['stock']==hashes['disabled'],'disabled option changed .text'
         checks.append(dict(case=label,check='disabled_text_identity',passed=True,hashes=hashes))
