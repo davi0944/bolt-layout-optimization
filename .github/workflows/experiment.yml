@@ -15,6 +15,12 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
+      - name: Free unused preinstalled tools on ephemeral Linux runner
+        run: |
+          test "$RUNNER_OS" = Linux && test "$GITHUB_ACTIONS" = true
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h /
       - uses: docker/setup-buildx-action@v3
       - name: Build stock and patched BOLT in Docker
         uses: docker/build-push-action@v6
@@ -24,7 +30,7 @@ jobs:
           tags: bolt-budget:course
           build-args: JOBS=2
           cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-to: type=gha,mode=max,ignore-error=true
       - name: Run correctness and randomized timing experiments
         run: |
           mkdir -p results

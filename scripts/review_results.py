@@ -1,5 +1,5 @@
 """Audit evidence after a container run; does not substitute for a passing run."""
-import argparse,hashlib,json,statistics,struct
+import argparse,hashlib,json,re,statistics,struct
 from pathlib import Path
 
 def elf_text(binary):
@@ -23,11 +23,16 @@ def main():
     summary=json.loads((root/'summary.json').read_text())
     checks=json.loads((root/'verification.json').read_text())
     assert len(raw)==132 and len(summary)==12
+    assert len({(x['case'],x['variant']) for x in summary})==12
     assert all(x['verified'] for x in raw) and all(x['passed'] for x in checks)
     for row in summary:
         samples=[x['wall_s'] for x in raw if x['case']==row['case'] and x['variant']==row['variant']]
         assert len(samples)==row['repeats']==11
         assert abs(statistics.median(samples)-row['median_s'])<1e-12
+        assert min(samples)==row['min_s'] and max(samples)==row['max_s']
+        stock=next(x for x in summary if x['case']==row['case'] and x['variant']=='stock')
+        assert abs(stock['median_s']/row['median_s']-row['speedup'])<1e-12
+        assert elf_text(root/'work'/f"{row['case']}.{row['variant']}")[1]==row['text_bytes']
     identities=[]
     for case in ['skew','uniform','single','shifted_uniform','no_profile','alignment_off','under_budget','small_function']:
         variants=['stock','disabled'] if case in ['skew','uniform','single','shifted_uniform'] else ['stock','budget']
@@ -39,7 +44,16 @@ def main():
             info.append(details)
         assert info[0]==info[1],(case,info)
         identities.append(dict(case=case,address=info[0][0],size=info[0][1],sha256=info[0][2],passed=True))
-    output=dict(raw_count=len(raw),summary_groups=len(summary),layout_identities=identities,
+    effects=[]
+    for case in ['skew','uniform','single']:
+        pruned=[int(x) for x in re.findall(r'budget pruned (\d+) candidates', (root/f'{case}-budget.log').read_text())]
+        original=elf_text(root/'work'/f'{case}.stock')
+        budget=elf_text(root/'work'/f'{case}.budget')
+        effects.append(dict(case=case,functions_with_pruning=sum(x>0 for x in pruned),
+                            candidates_pruned=sum(pruned),text_changed=original!=budget,
+                            stock_text_bytes=original[1],budget_text_bytes=budget[1]))
+    assert effects[0]['text_changed'] and effects[0]['candidates_pruned']>0
+    output=dict(raw_count=len(raw),summary_groups=len(summary),layout_identities=identities,strategy_effects=effects,
                 checksum_scope='stock vs disabled for measured cases; stock vs enabled for no-profile/align-off/under-budget/small-function',
                 note='Identical text bytes, address and size; not whole-file identity or universal semantic proof.')
     (root/'audit.json').write_text(json.dumps(output,indent=2))

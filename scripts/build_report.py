@@ -15,6 +15,7 @@ def main():
     data=json.loads((results/'summary.json').read_text())
     checks=json.loads((results/'verification.json').read_text())
     env=json.loads((results/'environment.json').read_text())
+    audit=json.loads((results/'audit.json').read_text())
     raw=[json.loads(l) for l in (results/'raw.jsonl').read_text().splitlines()]
     assert all(x['verified'] for x in raw)
     assert all(x['passed'] for x in checks)
@@ -42,6 +43,9 @@ def main():
         else:d.add_paragraph(line.replace('`','').replace('评估前必须记录版本；','本次实验固定并记录该版本；'))
     d.add_heading('实际实验结果',1)
     d.add_paragraph('以下数据直接取自 results/summary.json。每个模式比较 stock、disabled、budget 三种变体；11 次测量采用固定种子随机交错，输出在每次计时后校验。')
+    for effect in audit['strategy_effects']:
+        d.add_paragraph(f"{effect['case']} 的预算日志中，{effect['functions_with_pruning']} 个函数实际筛掉候选，共减少 {effect['candidates_pruned']} 个对齐申请；.text {'发生变化' if effect['text_changed'] else '保持一致'}。")
+    d.add_paragraph(f"独立审计复算了 {audit['raw_count']} 条计时、{audit['summary_groups']} 组汇总，并确认 {len(audit['layout_identities'])} 组布局对照的 .text 内容、起始虚拟地址与大小一致。原版和关闭选项的对照用于验证默认行为；无 profile、关闭对齐、未超预算和小函数的对照用于验证回退条件。")
     table=d.add_table(rows=1,cols=6);table.autofit=False
     widths=[1.15,0.95,1.0,1.45,0.8,1.15]
     for column,width in zip(table.columns,widths):column.width=Inches(width)

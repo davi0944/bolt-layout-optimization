@@ -6,7 +6,7 @@
   "status": "active",
   "results_claimed": false,
   "note": "Local Windows has no WSL distribution, Docker or active hypervisor; Linux Docker build and experiments run in GitHub Actions.",
-  "ci_job_id": 144143922021,
+  "ci_job_id": 144788630156,
   "report_builder": "scripts/build_report.py",
   "docx_requires_completed_results": true,
   "guard": "heavy-set >=80%, per-heavy-block >=25% of max",
@@ -14,7 +14,7 @@
   "local_diff_whitespace_check": true,
   "local_python_syntax_checks": true,
   "baseline_build_steps": 2123,
-  "last_observed_completed_steps": 499,
+  "last_observed_completed_steps": 1377,
   "report_status": "builder ready; requires real results",
   "next_steps": [
     "finish stock build and patched build",
