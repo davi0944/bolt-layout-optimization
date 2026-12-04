@@ -16,7 +16,7 @@ def main():
     images=list((ROOT/'output').glob('*docker*.tar.gz'))
     assert len(images)==1,'Keep one final Docker image in output/'
     image=images[0]
-    (ROOT/'output/DOCKER_IMAGE_SHA256.txt').write_text(digest(image)+'  '+image.name+'\n')
+    (ROOT/'output/DOCKER_IMAGE_SHA256.txt').write_text(digest(image)+'  '+image.name+'\n',newline='\n')
     files=[]
     for name in ['README.md','LLVM_REVISION','Dockerfile','.dockerignore','.gitignore','.gitattributes','requirements-report.txt']:
         files.append(ROOT/name)
@@ -25,7 +25,7 @@ def main():
     files.append(ROOT/'output/DOCKER_IMAGE_SHA256.txt')
     manifest={p.relative_to(ROOT).as_posix():digest(p) for p in files if p.name!='delivery_manifest.json'}
     manifest['docker_image']={'filename':image.name,'sha256':digest(image),'bytes':image.stat().st_size}
-    mp=ROOT/'results/delivery_manifest.json';mp.write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
+    mp=ROOT/'results/delivery_manifest.json';mp.write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8',newline='\n')
     files=[p for p in files if p!=mp]+[mp]
     dest=ROOT/'output/BOLT课程项目提交包.zip'
     with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as z:

@@ -3,7 +3,7 @@
   "llvm_revision": "08c4bb56749a314ddfa966f3addc5b93a2a0c965",
   "ci_run_id": 47271016118,
   "ci_commit": "f1759a4201d7b0f3436d7533b18ad4c678cdda46",
-  "status": "validated; final report packaging in progress",
+  "status": "complete",
   "results_claimed": true,
   "note": "Local Windows has no WSL distribution, Docker or active hypervisor; Linux Docker build and experiments run in GitHub Actions.",
   "ci_job_id": 144833341703,
@@ -15,15 +15,8 @@
   "local_python_syntax_checks": true,
   "baseline_build_steps": 2123,
   "last_observed_completed_steps": 2123,
-  "report_status": "real measurements audited",
-  "next_steps": [
-    "finish stock build and patched build",
-    "run experimental and no-op checks",
-    "download image and full raw data",
-    "audit ELF section content/address/size and medians",
-    "write measured conclusions and render Word report without headers/footers",
-    "package patch, image, code and report"
-  ],
+  "report_status": "five-page DOC exported and visually reviewed; headers and footers empty",
+  "next_steps": [],
   "ci_status": "success",
   "tool_build_optimization": "O0; workload O2",
   "resumed_date": "2026-12-04",
@@ -32,5 +25,8 @@
   "previous_failure": "run 4: disk exhausted during cache export after both binaries built",
   "raw_samples": 132,
   "verification_records": 55,
-  "layout_identity_pairs": 8
+  "layout_identity_pairs": 8,
+  "docker_image_release": "https://github.com/davi0944/bolt-layout-optimization/releases/tag/course-delivery-2026-12-04",
+  "image_sha256": "342f9dcdf8a0e78a098b831713ea67f72e7d4309e0b8fa253e63d4f8633543ff",
+  "submission_zip": "output/BOLT\u8bfe\u7a0b\u9879\u76ee\u63d0\u4ea4\u5305.zip"
 }

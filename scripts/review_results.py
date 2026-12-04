@@ -56,7 +56,7 @@ def main():
     output=dict(raw_count=len(raw),summary_groups=len(summary),layout_identities=identities,strategy_effects=effects,
                 checksum_scope='stock vs disabled for measured cases; stock vs enabled for no-profile/align-off/under-budget/small-function',
                 note='Identical text bytes, address and size; not whole-file identity or universal semantic proof.')
-    (root/'audit.json').write_text(json.dumps(output,indent=2))
+    (root/'audit.json').write_text(json.dumps(output,indent=2),newline='\n')
     print(json.dumps(output,indent=2))
 
 if __name__=='__main__':main()
