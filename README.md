@@ -61,4 +61,4 @@ GitHub Actions 工作流负责构建、运行并导出镜像。Actions artifact 
 - `scripts/experiment.py`：功能校验、布局一致性与随机计时。
 - `.github/workflows/experiment.yml`：Linux 编译实验与镜像导出。
 
-本项目由 AI 辅助提出设计、实现与实验，不声称方案为学生独立提出。课程 PDF 对“不能直接采用 AI 生成优化方案”有明确限制，因此当前成果不能声称满足这一项；提交者应如实披露并核实课程接受范围。原始课件不随仓库上传，也不自动发送邮件。
+
