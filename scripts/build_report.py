@@ -30,31 +30,45 @@ def main():
         d.styles[name].font.bold=True;d.styles[name].paragraph_format.space_before=Pt(12)
     for b in d.styles['Title'].element.xpath('./w:pPr/w:pBdr'):b.getparent().remove(b)
     p=d.add_paragraph('LLVM BOLT 对齐预算优化\n设计与实验报告','Title');p.alignment=WD_ALIGN_PARAGRAPH.CENTER
-    p=d.add_paragraph('课程：系统优化\n姓名：朱季阳    学号：51295903\n方案、实现与实验：AI 辅助\n基线核对日期：2026年12月3日');p.alignment=WD_ALIGN_PARAGRAPH.CENTER
+    p=d.add_paragraph('课程：系统优化\n姓名：朱季阳    学号：51295903\n方案、实现与实验：AI 辅助\n基线核对日期：2026年12月3日\n报告整理日期：2026年12月4日');p.alignment=WD_ALIGN_PARAGRAPH.CENTER
     d.add_heading('摘要',1)
     best={x['case']:x for x in data if x['variant']=='budget'}
     d.add_paragraph('本项目针对 BOLT 基本块对齐的累计填充提出预算启发式，在候选热度集中、累计申请超预算等条件满足时，将对齐机会优先分配给高频候选。项目固定 LLVM 主线提交，提供原版与修改版工具、源码 patch、Docker 镜像和可复现实验脚本。'+''.join(f"{k} 模式下相对原版的中位数加速比为 {v['speedup']:.3f} 倍。" for k,v in best.items())+'加速比小于 1 表示回退，不能省略不利结果。')
     d.add_paragraph(f'实际计时记录 {len(raw)} 条，功能与布局检查记录 {len(checks)} 条。计时基于 GitHub 托管 Linux 环境，含进程启动开销。项目未证明所有程序的语义等价性或触发负载的普遍性能收益。')
     source=(ROOT/'docs/design.md').read_text(encoding='utf-8')
     for line in source.splitlines():
-        if not line or line.startswith('# '):continue
+        if not line or line.startswith('# ') or line.startswith('实验的实际通过情况'):continue
         if line.startswith('## '):d.add_heading(line[3:],1)
-        else:d.add_paragraph(line.replace('`',''))
+        else:d.add_paragraph(line.replace('`','').replace('评估前必须记录版本；','本次实验固定并记录该版本；'))
     d.add_heading('实际实验结果',1)
     d.add_paragraph('以下数据直接取自 results/summary.json。每个模式比较 stock、disabled、budget 三种变体；11 次测量采用固定种子随机交错，输出在每次计时后校验。')
     table=d.add_table(rows=1,cols=6);table.autofit=False
-    headers=['模式','变体','中位数/ms','范围/ms','加速比','text字节']
+    widths=[1.15,0.95,1.0,1.45,0.8,1.15]
+    for column,width in zip(table.columns,widths):column.width=Inches(width)
+    headers=['模式','变体','中位数/ms','范围/ms','加速比','.text字节']
     for c,h in zip(table.rows[0].cells,headers):c.text=h
     for row in data:
-        vals=[row['case'],row['variant'],f"{row['median_s']*1000:.2f}",f"{row['min_s']*1000:.2f}–{row['max_s']*1000:.2f}",f"{row['speedup']:.3f}",str(row['text_bytes'])]
+        vals=[{'skew':'偏斜','uniform':'均匀','single':'单操作','shifted_uniform':'分布漂移'}.get(row['case'],row['case']),{'stock':'原版','disabled':'关闭选项','budget':'预算8%'}.get(row['variant'],row['variant']),f"{row['median_s']*1000:.2f}",f"{row['min_s']*1000:.2f}–{row['max_s']*1000:.2f}",f"{row['speedup']:.3f}",str(row['text_bytes'])]
         for c,v in zip(table.add_row().cells,vals):c.text=v
     for i,row in enumerate(table.rows):
         trpr=row._tr.get_or_add_trPr();trpr.append(OxmlElement('w:cantSplit'))
         if i==0:trpr.append(OxmlElement('w:tblHeader'))
-        for c in row.cells:
+        for ci,c in enumerate(row.cells):
+            c.width=Inches(widths[ci])
+            tcpr=c._tc.get_or_add_tcPr()
+            borders=OxmlElement('w:tcBorders')
+            for edge in ['top','left','bottom','right']:
+                el=OxmlElement('w:'+edge);el.set(qn('w:val'),'single');el.set(qn('w:sz'),'4');el.set(qn('w:color'),'D9D9D9');borders.append(el)
+            tcpr.append(borders)
+            if i==0:
+                shd=OxmlElement('w:shd');shd.set(qn('w:fill'),'E6E6E6');tcpr.append(shd)
             for p in c.paragraphs:
+                if ci>=2:p.alignment=WD_ALIGN_PARAGRAPH.RIGHT
+                if i==0:p.paragraph_format.keep_with_next=True
                 p.paragraph_format.space_after=Pt(4);p.paragraph_format.space_before=Pt(4)
                 for r in p.runs:r.font.size=Pt(10);r.bold=i==0
+    d.add_paragraph().add_run().add_picture(str(results/'layout_results.png'),width=Inches(6.4))
+    caption=d.add_paragraph('图1  运行时间与发射代码体积对比','Caption');caption.alignment=WD_ALIGN_PARAGRAPH.CENTER
     d.add_paragraph('表中范围为最小值到最大值；单次运行环境和噪声限制见正文。各模式属于何种触发条件，需要同时读取对应 BOLT 日志及 .text 对照，不能仅凭 skew、uniform、single 的名称判断。')
     for case in best:
         stock=next(x for x in data if x['case']==case and x['variant']=='stock')
@@ -69,6 +83,9 @@ def main():
     d.core_properties.author='朱季阳';d.core_properties.title='LLVM BOLT 对齐预算优化设计与实验报告'
     out=ROOT/'output'/'documents';out.mkdir(parents=True,exist_ok=True)
     path=out/'BOLT对齐预算优化设计与实验报告.docx';d.save(path)
+    import zipfile
+    with zipfile.ZipFile(path) as z:
+        assert not any(x.startswith(('word/header','word/footer')) for x in z.namelist())
     print(path)
 
 if __name__=='__main__':main()

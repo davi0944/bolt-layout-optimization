@@ -18,7 +18,7 @@ def main():
     image=images[0]
     (ROOT/'output/DOCKER_IMAGE_SHA256.txt').write_text(digest(image)+'  '+image.name+'\n')
     files=[]
-    for name in ['README.md','LLVM_REVISION','Dockerfile','.dockerignore','.gitignore']:
+    for name in ['README.md','LLVM_REVISION','Dockerfile','.dockerignore','.gitignore','requirements-report.txt']:
         files.append(ROOT/name)
     for directory in ['patches','scripts','workloads','docs','results','output/documents','.github/workflows']:
         files.extend(p for p in (ROOT/directory).rglob('*') if p.is_file() and '__pycache__' not in p.parts)
