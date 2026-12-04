@@ -1,0 +1,21 @@
+BOLT-INFO: Target architecture: x86_64
+BOLT-INFO: BOLT version: 08c4bb56749a314ddfa966f3addc5b93a2a0c965
+BOLT-INFO: first alloc address is 0x400000
+BOLT-INFO: creating new program header table at address 0x600000, offset 0x200000
+BOLT-INFO: enabling relocation mode
+BOLT-INFO: enabling lite mode
+BOLT-INFO: pre-processing profile using branch profile reader
+BOLT-INFO: 134 out of 138 functions in the binary (97.1%) have non-empty execution profile
+BOLT-INFO: 2 functions with profile could not be optimized
+BOLT-INFO: profile for 1 objects was ignored
+BOLT-INFO: profile quality metrics for the hottest 134 functions (reporting top 5% values): function CFG discontinuity 0.00%; call graph flow conservation gap 0.00%; CFG flow conservation gap 0.00% (weighted) 0.00% (worst); exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+BOLT-INFO: 640 instructions were shortened
+BOLT-INFO: removed 131 empty blocks
+BOLT-INFO: basic block reordering modified layout of 1 functions (0.75% of profiled, 0.71% of total)
+BOLT-INFO: 0 Functions were reordered by LoopInversionPass
+BOLT-INFO: patched build-id (flipped first and last bits)
+BOLT-INFO: setting _end to 0x80f6c0
+BOLT-WARNING: debug info will be stripped from the binary. Use -update-debug-sections to keep it.
+BOLT-DEBUG: max bytes per basic block alignment distribution:
+  1 : 519
+BOLT-DEBUG: total execution count of aligned blocks: 4308257

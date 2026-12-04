@@ -18,7 +18,7 @@ def main():
     image=images[0]
     (ROOT/'output/DOCKER_IMAGE_SHA256.txt').write_text(digest(image)+'  '+image.name+'\n')
     files=[]
-    for name in ['README.md','LLVM_REVISION','Dockerfile','.dockerignore','.gitignore','requirements-report.txt']:
+    for name in ['README.md','LLVM_REVISION','Dockerfile','.dockerignore','.gitignore','.gitattributes','requirements-report.txt']:
         files.append(ROOT/name)
     for directory in ['patches','scripts','workloads','docs','results','output/documents','.github/workflows']:
         files.extend(p for p in (ROOT/directory).rglob('*') if p.is_file() and '__pycache__' not in p.parts)
@@ -29,7 +29,12 @@ def main():
     files=[p for p in files if p!=mp]+[mp]
     dest=ROOT/'output/BOLT课程项目提交包.zip'
     with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as z:
-        for p in files:z.write(p,arcname='bolt-layout-optimization/'+p.relative_to(ROOT).as_posix())
+        for p in files:
+            info=zipfile.ZipInfo.from_file(p,arcname='bolt-layout-optimization/'+p.relative_to(ROOT).as_posix())
+            info.create_system=3;info.compress_type=zipfile.ZIP_DEFLATED
+            with p.open('rb') as f:executable=f.read(4)==b'\x7fELF'
+            info.external_attr=(0o100755 if executable else 0o100644)<<16
+            z.writestr(info,p.read_bytes())
     print(dest)
     print('Docker image:',image.name,'SHA256:',manifest['docker_image']['sha256'])
 

@@ -1,0 +1,211 @@
+BOLT-INFO: Target architecture: x86_64
+BOLT-INFO: BOLT version: 08c4bb56749a314ddfa966f3addc5b93a2a0c965
+BOLT-INFO: first alloc address is 0x400000
+BOLT-INFO: creating new program header table at address 0x600000, offset 0x200000
+BOLT-INFO: enabling relocation mode
+BOLT-INFO: enabling lite mode
+BOLT-INFO: pre-processing profile using branch profile reader
+BOLT-INFO: 134 out of 138 functions in the binary (97.1%) have non-empty execution profile
+BOLT-INFO: 2 functions with profile could not be optimized
+BOLT-INFO: profile for 1 objects was ignored
+BOLT-INFO: profile quality metrics for the hottest 134 functions (reporting top 5% values): function CFG discontinuity 0.00%; call graph flow conservation gap 0.00%; CFG flow conservation gap 0.00% (weighted) 0.00% (worst); exception handling usage 0.00% (of total BBEC) 0.00% (of total InvokeEC)
+BOLT-INFO: 640 instructions were shortened
+BOLT-INFO: removed 131 empty blocks
+BOLT-INFO: basic block reordering modified layout of 1 functions (0.75% of profiled, 0.71% of total)
+BOLT-INFO: 0 Functions were reordered by LoopInversionPass
+BOLT-INFO: patched build-id (flipped first and last bits)
+BOLT-INFO: setting _end to 0x80f6f0
+BOLT-WARNING: debug info will be stripped from the binary. Use -update-debug-sections to keep it.
+BOLT-DEBUG: budget pruned 3 candidates in kernel0
+BOLT-DEBUG: budget pruned 3 candidates in kernel1
+BOLT-DEBUG: budget pruned 3 candidates in kernel2
+BOLT-DEBUG: budget pruned 3 candidates in kernel3
+BOLT-DEBUG: budget pruned 3 candidates in kernel4
+BOLT-DEBUG: budget pruned 3 candidates in kernel5
+BOLT-DEBUG: budget pruned 3 candidates in kernel6
+BOLT-DEBUG: budget pruned 3 candidates in kernel7
+BOLT-DEBUG: budget pruned 3 candidates in kernel8
+BOLT-DEBUG: budget pruned 3 candidates in kernel9
+BOLT-DEBUG: budget pruned 3 candidates in kernel10
+BOLT-DEBUG: budget pruned 3 candidates in kernel11
+BOLT-DEBUG: budget pruned 3 candidates in kernel12
+BOLT-DEBUG: budget pruned 3 candidates in kernel13
+BOLT-DEBUG: budget pruned 3 candidates in kernel14
+BOLT-DEBUG: budget pruned 3 candidates in kernel15
+BOLT-DEBUG: budget pruned 3 candidates in kernel16
+BOLT-DEBUG: budget pruned 3 candidates in kernel17
+BOLT-DEBUG: budget pruned 3 candidates in kernel18
+BOLT-DEBUG: budget pruned 3 candidates in kernel19
+BOLT-DEBUG: budget pruned 3 candidates in kernel20
+BOLT-DEBUG: budget pruned 3 candidates in kernel21
+BOLT-DEBUG: budget pruned 3 candidates in kernel22
+BOLT-DEBUG: budget pruned 3 candidates in kernel23
+BOLT-DEBUG: budget pruned 3 candidates in kernel24
+BOLT-DEBUG: budget pruned 3 candidates in kernel25
+BOLT-DEBUG: budget pruned 3 candidates in kernel26
+BOLT-DEBUG: budget pruned 3 candidates in kernel27
+BOLT-DEBUG: budget pruned 3 candidates in kernel28
+BOLT-DEBUG: budget pruned 3 candidates in kernel29
+BOLT-DEBUG: budget pruned 3 candidates in kernel30
+BOLT-DEBUG: budget pruned 3 candidates in kernel31
+BOLT-DEBUG: budget pruned 3 candidates in kernel32
+BOLT-DEBUG: budget pruned 3 candidates in kernel33
+BOLT-DEBUG: budget pruned 3 candidates in kernel34
+BOLT-DEBUG: budget pruned 3 candidates in kernel35
+BOLT-DEBUG: budget pruned 3 candidates in kernel36
+BOLT-DEBUG: budget pruned 3 candidates in kernel37
+BOLT-DEBUG: budget pruned 3 candidates in kernel38
+BOLT-DEBUG: budget pruned 3 candidates in kernel39
+BOLT-DEBUG: budget pruned 3 candidates in kernel40
+BOLT-DEBUG: budget pruned 3 candidates in kernel41
+BOLT-DEBUG: budget pruned 3 candidates in kernel42
+BOLT-DEBUG: budget pruned 3 candidates in kernel43
+BOLT-DEBUG: budget pruned 3 candidates in kernel44
+BOLT-DEBUG: budget pruned 3 candidates in kernel45
+BOLT-DEBUG: budget pruned 3 candidates in kernel46
+BOLT-DEBUG: budget pruned 3 candidates in kernel47
+BOLT-DEBUG: budget pruned 3 candidates in kernel48
+BOLT-DEBUG: budget pruned 3 candidates in kernel49
+BOLT-DEBUG: budget pruned 3 candidates in kernel50
+BOLT-DEBUG: budget pruned 3 candidates in kernel51
+BOLT-DEBUG: budget pruned 3 candidates in kernel52
+BOLT-DEBUG: budget pruned 3 candidates in kernel53
+BOLT-DEBUG: budget pruned 3 candidates in kernel54
+BOLT-DEBUG: budget pruned 3 candidates in kernel55
+BOLT-DEBUG: budget pruned 3 candidates in kernel56
+BOLT-DEBUG: budget pruned 3 candidates in kernel57
+BOLT-DEBUG: budget pruned 3 candidates in kernel58
+BOLT-DEBUG: budget pruned 3 candidates in kernel59
+BOLT-DEBUG: budget pruned 3 candidates in kernel60
+BOLT-DEBUG: budget pruned 3 candidates in kernel61
+BOLT-DEBUG: budget pruned 3 candidates in kernel62
+BOLT-DEBUG: budget pruned 3 candidates in kernel63
+BOLT-DEBUG: budget pruned 3 candidates in kernel64
+BOLT-DEBUG: budget pruned 3 candidates in kernel65
+BOLT-DEBUG: budget pruned 3 candidates in kernel66
+BOLT-DEBUG: budget pruned 3 candidates in kernel67
+BOLT-DEBUG: budget pruned 3 candidates in kernel68
+BOLT-DEBUG: budget pruned 3 candidates in kernel69
+BOLT-DEBUG: budget pruned 3 candidates in kernel70
+BOLT-DEBUG: budget pruned 3 candidates in kernel71
+BOLT-DEBUG: budget pruned 3 candidates in kernel72
+BOLT-DEBUG: budget pruned 3 candidates in kernel73
+BOLT-DEBUG: budget pruned 3 candidates in kernel74
+BOLT-DEBUG: budget pruned 3 candidates in kernel75
+BOLT-DEBUG: budget pruned 3 candidates in kernel76
+BOLT-DEBUG: budget pruned 3 candidates in kernel77
+BOLT-DEBUG: budget pruned 3 candidates in kernel78
+BOLT-DEBUG: budget pruned 3 candidates in kernel79
+BOLT-DEBUG: budget pruned 3 candidates in kernel80
+BOLT-DEBUG: budget pruned 3 candidates in kernel81
+BOLT-DEBUG: budget pruned 3 candidates in kernel82
+BOLT-DEBUG: budget pruned 3 candidates in kernel83
+BOLT-DEBUG: budget pruned 3 candidates in kernel84
+BOLT-DEBUG: budget pruned 3 candidates in kernel85
+BOLT-DEBUG: budget pruned 3 candidates in kernel86
+BOLT-DEBUG: budget pruned 3 candidates in kernel87
+BOLT-DEBUG: budget pruned 3 candidates in kernel88
+BOLT-DEBUG: budget pruned 3 candidates in kernel89
+BOLT-DEBUG: budget pruned 3 candidates in kernel90
+BOLT-DEBUG: budget pruned 3 candidates in kernel91
+BOLT-DEBUG: budget pruned 3 candidates in kernel92
+BOLT-DEBUG: budget pruned 3 candidates in kernel93
+BOLT-DEBUG: budget pruned 3 candidates in kernel94
+BOLT-DEBUG: budget pruned 3 candidates in kernel95
+BOLT-DEBUG: budget pruned 3 candidates in kernel96
+BOLT-DEBUG: budget pruned 3 candidates in kernel97
+BOLT-DEBUG: budget pruned 3 candidates in kernel98
+BOLT-DEBUG: budget pruned 3 candidates in kernel99
+BOLT-DEBUG: budget pruned 3 candidates in kernel100
+BOLT-DEBUG: budget pruned 3 candidates in kernel101
+BOLT-DEBUG: budget pruned 3 candidates in kernel102
+BOLT-DEBUG: budget pruned 3 candidates in kernel103
+BOLT-DEBUG: budget pruned 3 candidates in kernel104
+BOLT-DEBUG: budget pruned 3 candidates in kernel105
+BOLT-DEBUG: budget pruned 3 candidates in kernel106
+BOLT-DEBUG: budget pruned 3 candidates in kernel107
+BOLT-DEBUG: budget pruned 3 candidates in kernel108
+BOLT-DEBUG: budget pruned 3 candidates in kernel109
+BOLT-DEBUG: budget pruned 3 candidates in kernel110
+BOLT-DEBUG: budget pruned 3 candidates in kernel111
+BOLT-DEBUG: budget pruned 3 candidates in kernel112
+BOLT-DEBUG: budget pruned 3 candidates in kernel113
+BOLT-DEBUG: budget pruned 3 candidates in kernel114
+BOLT-DEBUG: budget pruned 3 candidates in kernel115
+BOLT-DEBUG: budget pruned 3 candidates in kernel116
+BOLT-DEBUG: budget pruned 3 candidates in kernel117
+BOLT-DEBUG: budget pruned 3 candidates in kernel118
+BOLT-DEBUG: budget pruned 3 candidates in kernel119
+BOLT-DEBUG: budget pruned 3 candidates in kernel120
+BOLT-DEBUG: budget pruned 3 candidates in kernel121
+BOLT-DEBUG: budget pruned 3 candidates in kernel122
+BOLT-DEBUG: budget pruned 3 candidates in kernel123
+BOLT-DEBUG: budget pruned 3 candidates in kernel124
+BOLT-DEBUG: budget pruned 3 candidates in kernel125
+BOLT-DEBUG: budget pruned 3 candidates in kernel126
+BOLT-DEBUG: budget pruned 3 candidates in kernel127
+BOLT-DEBUG: max bytes per basic block alignment distribution:
+  1 : 0
+  2 : 0
+  3 : 0
+  4 : 0
+  5 : 0
+  6 : 0
+  7 : 0
+  8 : 0
+  9 : 1
+  10 : 0
+  11 : 128
+  12 : 0
+  13 : 2
+  14 : 0
+  15 : 0
+  16 : 0
+  17 : 0
+  18 : 0
+  19 : 0
+  20 : 1
+  21 : 1
+  22 : 0
+  23 : 0
+  24 : 0
+  25 : 0
+  26 : 0
+  27 : 0
+  28 : 0
+  29 : 0
+  30 : 0
+  31 : 0
+  32 : 0
+  33 : 0
+  34 : 0
+  35 : 1
+  36 : 0
+  37 : 0
+  38 : 1
+  39 : 0
+  40 : 0
+  41 : 0
+  42 : 0
+  43 : 0
+  44 : 0
+  45 : 0
+  46 : 0
+  47 : 0
+  48 : 0
+  49 : 0
+  50 : 0
+  51 : 0
+  52 : 0
+  53 : 0
+  54 : 0
+  55 : 0
+  56 : 0
+  57 : 0
+  58 : 0
+  59 : 0
+  60 : 0
+  61 : 0
+  62 : 0
+  63 : 0
+BOLT-DEBUG: total execution count of aligned blocks: 100006

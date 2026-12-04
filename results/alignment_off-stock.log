@@ -1,0 +1,12 @@
+BOLT-INFO: Target architecture: x86_64
+BOLT-INFO: BOLT version: 08c4bb56749a314ddfa966f3addc5b93a2a0c965
+BOLT-INFO: first alloc address is 0x400000
+BOLT-INFO: creating new program header table at address 0x600000, offset 0x200000
+BOLT-INFO: enabling relocation mode
+BOLT-INFO: enabling lite mode
+BOLT-INFO: 0 out of 138 functions in the binary (0.0%) have non-empty execution profile
+BOLT-INFO: 640 instructions were shortened
+BOLT-INFO: removed 131 empty blocks
+BOLT-INFO: patched build-id (flipped first and last bits)
+BOLT-INFO: setting _end to 0x80f9c0
+BOLT-WARNING: debug info will be stripped from the binary. Use -update-debug-sections to keep it.

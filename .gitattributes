@@ -1,0 +1,7 @@
+results/** -text
+*.py text eol=lf
+*.patch text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.ps1 text eol=crlf
+Dockerfile text eol=lf

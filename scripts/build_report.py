@@ -74,12 +74,11 @@ def main():
     d.add_paragraph().add_run().add_picture(str(results/'layout_results.png'),width=Inches(6.4))
     caption=d.add_paragraph('图1  运行时间与发射代码体积对比','Caption');caption.alignment=WD_ALIGN_PARAGRAPH.CENTER
     d.add_paragraph('表中范围为最小值到最大值；单次运行环境和噪声限制见正文。各模式属于何种触发条件，需要同时读取对应 BOLT 日志及 .text 对照，不能仅凭 skew、uniform、single 的名称判断。')
-    for case in best:
-        stock=next(x for x in data if x['case']==case and x['variant']=='stock')
-        b=best[case]
-        d.add_paragraph(f"{case}：stock 的 .text 为 {stock['text_bytes']} 字节，budget 为 {b['text_bytes']} 字节；中位数耗时变化 {(b['median_s']/stock['median_s']-1)*100:+.2f}%。尺寸差异只能说明发射布局发生变化，不能单独证明性能改进的因果关系。")
+    d.add_paragraph('结果支持将该选项作为代码节体积的实验性控制手段。偏斜场景有实际布局变化，但本次计时没有证明稳定运行时间收益；均匀与单操作场景的机器代码一致，其微小耗时差异不能解释为优化效果。选项维持默认关闭。')
     d.add_heading('运行环境与证据定位',1)
     d.add_paragraph('系统：'+env['platform']+'；固定亲和性：'+str(env['affinity'])+'；LLVM 提交：'+env['llvm_revision']+'。完整 CPU 信息与工具版本保存在 environment.json。')
+    model=next((line.split(':',1)[1].strip() for line in env['cpu'].splitlines() if line.startswith('model name')),'见环境记录')
+    d.add_paragraph('CPU：'+model+'；编译器：'+env['compiler'].splitlines()[0]+'。')
     d.add_paragraph('raw.jsonl 为逐次计时，verification.json 为校验记录，work/ 中保存生成源文件、profile、优化后二进制及 .text 摘要；各 BOLT 调用日志保留在 results 根目录。此文档未把尚未运行的额外测试写作已经通过。')
     d.add_heading('参考资料',1)
     for name,url in [('LLVM BOLT 官方说明','https://github.com/llvm/llvm-project/blob/'+env['llvm_revision']+'/bolt/README.md'),('LLVM MC 对齐参数的零值语义','https://github.com/llvm/llvm-project/blob/'+env['llvm_revision']+'/llvm/lib/MC/MCObjectStreamer.cpp'),('固定基线 Aligner.cpp','https://github.com/llvm/llvm-project/blob/'+env['llvm_revision']+'/bolt/lib/Passes/Aligner.cpp'),('本项目源码、Docker 与实验','https://github.com/davi0944/bolt-layout-optimization')]:

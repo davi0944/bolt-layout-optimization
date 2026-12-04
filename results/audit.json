@@ -1,0 +1,90 @@
+{
+  "raw_count": 132,
+  "summary_groups": 12,
+  "layout_identities": [
+    {
+      "case": "skew",
+      "address": 8388608,
+      "size": 49617,
+      "sha256": "b271f2b77c8859286c0f9a0af19104b74485664e4e97e6afb6fb898fb584e130",
+      "passed": true
+    },
+    {
+      "case": "uniform",
+      "address": 8388608,
+      "size": 49553,
+      "sha256": "b6013c452c2cd3eca9bc4b5df93fde833b28bf79af84c1541dbfe2236b0842c3",
+      "passed": true
+    },
+    {
+      "case": "single",
+      "address": 8388608,
+      "size": 49579,
+      "sha256": "1cf0ca6bd22a9eb43678e7fa0e59d933aa73a0cdc369b4c47942f9c0664977e4",
+      "passed": true
+    },
+    {
+      "case": "shifted_uniform",
+      "address": 8388608,
+      "size": 49617,
+      "sha256": "b271f2b77c8859286c0f9a0af19104b74485664e4e97e6afb6fb898fb584e130",
+      "passed": true
+    },
+    {
+      "case": "no_profile",
+      "address": 8388608,
+      "size": 43115,
+      "sha256": "f5ffb6294f09a464ceb8290cd469abffcd9ff85acde5ebe84377e7fb90f68555",
+      "passed": true
+    },
+    {
+      "case": "alignment_off",
+      "address": 8388608,
+      "size": 44109,
+      "sha256": "29440d3e9af2f6b79f854b8a14f03a5e8570d4e12664c30f5bbded69d68c76eb",
+      "passed": true
+    },
+    {
+      "case": "under_budget",
+      "address": 8388608,
+      "size": 43367,
+      "sha256": "24798a49706cba7fa43652669f4c448627a3678fce095458f756aaad8f65b46c",
+      "passed": true
+    },
+    {
+      "case": "small_function",
+      "address": 8388608,
+      "size": 333,
+      "sha256": "94d85ee6009053ce23ed8c7422240ce47f7fc28e11b18896b202638bae7242b6",
+      "passed": true
+    }
+  ],
+  "strategy_effects": [
+    {
+      "case": "skew",
+      "functions_with_pruning": 128,
+      "candidates_pruned": 384,
+      "text_changed": true,
+      "stock_text_bytes": 49617,
+      "budget_text_bytes": 43411
+    },
+    {
+      "case": "uniform",
+      "functions_with_pruning": 0,
+      "candidates_pruned": 0,
+      "text_changed": false,
+      "stock_text_bytes": 49553,
+      "budget_text_bytes": 49553
+    },
+    {
+      "case": "single",
+      "functions_with_pruning": 0,
+      "candidates_pruned": 0,
+      "text_changed": false,
+      "stock_text_bytes": 49579,
+      "budget_text_bytes": 49579
+    }
+  ],
+  "checksum_scope": "stock vs disabled for measured cases; stock vs enabled for no-profile/align-off/under-budget/small-function",
+  "note": "Identical text bytes, address and size; not whole-file identity or universal semantic proof."
+}

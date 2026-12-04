@@ -1,0 +1,122 @@
+[
+  {
+    "case": "skew",
+    "variant": "stock",
+    "median_s": 0.060744499000009,
+    "min_s": 0.060403035999996746,
+    "max_s": 0.09676361000001066,
+    "speedup": 1.0,
+    "repeats": 11,
+    "text_bytes": 49617
+  },
+  {
+    "case": "skew",
+    "variant": "disabled",
+    "median_s": 0.06070316699998557,
+    "min_s": 0.06021898999998143,
+    "max_s": 0.06217443699998171,
+    "speedup": 1.0006808870453734,
+    "repeats": 11,
+    "text_bytes": 49617
+  },
+  {
+    "case": "skew",
+    "variant": "budget",
+    "median_s": 0.061231380000009494,
+    "min_s": 0.059754462000000785,
+    "max_s": 0.09239609099998347,
+    "speedup": 0.9920485051945519,
+    "repeats": 11,
+    "text_bytes": 43411
+  },
+  {
+    "case": "uniform",
+    "variant": "stock",
+    "median_s": 0.05820153900000946,
+    "min_s": 0.05718822800000112,
+    "max_s": 0.05927643600000465,
+    "speedup": 1.0,
+    "repeats": 11,
+    "text_bytes": 49553
+  },
+  {
+    "case": "uniform",
+    "variant": "disabled",
+    "median_s": 0.058286285999997745,
+    "min_s": 0.05737448899998299,
+    "max_s": 0.06695107599998096,
+    "speedup": 0.9985460216149595,
+    "repeats": 11,
+    "text_bytes": 49553
+  },
+  {
+    "case": "uniform",
+    "variant": "budget",
+    "median_s": 0.058082799999993995,
+    "min_s": 0.057580328000000236,
+    "max_s": 0.07299381100000346,
+    "speedup": 1.0020443057155557,
+    "repeats": 11,
+    "text_bytes": 49553
+  },
+  {
+    "case": "single",
+    "variant": "stock",
+    "median_s": 0.05671267300002114,
+    "min_s": 0.05601468399999021,
+    "max_s": 0.058108602999993764,
+    "speedup": 1.0,
+    "repeats": 11,
+    "text_bytes": 49579
+  },
+  {
+    "case": "single",
+    "variant": "disabled",
+    "median_s": 0.057563092999998844,
+    "min_s": 0.055994684000012285,
+    "max_s": 0.05809280900001568,
+    "speedup": 0.9852262976908187,
+    "repeats": 11,
+    "text_bytes": 49579
+  },
+  {
+    "case": "single",
+    "variant": "budget",
+    "median_s": 0.05650311800002328,
+    "min_s": 0.05605266000000597,
+    "max_s": 0.057898276999992504,
+    "speedup": 1.0037087333834882,
+    "repeats": 11,
+    "text_bytes": 49579
+  },
+  {
+    "case": "shifted_uniform",
+    "variant": "stock",
+    "median_s": 0.0592171609999923,
+    "min_s": 0.05770658800000206,
+    "max_s": 0.05996396399999071,
+    "speedup": 1.0,
+    "repeats": 11,
+    "text_bytes": 49617
+  },
+  {
+    "case": "shifted_uniform",
+    "variant": "disabled",
+    "median_s": 0.058761526000012054,
+    "min_s": 0.05766472500002351,
+    "max_s": 0.05969937599999753,
+    "speedup": 1.0077539681318037,
+    "repeats": 11,
+    "text_bytes": 49617
+  },
+  {
+    "case": "shifted_uniform",
+    "variant": "budget",
+    "median_s": 0.05854272599998467,
+    "min_s": 0.057457062999986874,
+    "max_s": 0.06011076499999035,
+    "speedup": 1.0115203893991511,
+    "repeats": 11,
+    "text_bytes": 43411
+  }
+]

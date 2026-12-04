@@ -1,0 +1,18 @@
+{
+  "filename": "bolt-budget-docker.tar.gz",
+  "bytes": 268933860,
+  "sha256": "342f9dcdf8a0e78a098b831713ea67f72e7d4309e0b8fa253e63d4f8633543ff",
+  "tags": [
+    "bolt-budget:course"
+  ],
+  "config_id": "blobs/sha256/7ded3aa10e361b3988e9fac0a5af640a4757d540fc85a802242ae5cfe24058bf",
+  "architecture": "amd64",
+  "os": "linux",
+  "cmd": [
+    "python3",
+    "scripts/experiment.py",
+    "--out",
+    "/results"
+  ],
+  "validation": "archive manifest/config validated; exact image executed successfully in linked CI"
+}

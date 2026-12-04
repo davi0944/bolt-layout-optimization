@@ -1,0 +1,33 @@
+BOLT-INFO: Target architecture: x86_64
+BOLT-INFO: BOLT version: 08c4bb56749a314ddfa966f3addc5b93a2a0c965
+BOLT-INFO: first alloc address is 0x400000
+BOLT-INFO: creating new program header table at address 0x600000, offset 0x200000
+BOLT-INFO: enabling relocation mode
+BOLT-INFO: forcing -jump-tables=move for instrumentation
+BOLT-INFO: enabling lite mode
+BOLT-INFO: 0 out of 138 functions in the binary (0.0%) have non-empty execution profile
+BOLT-INSTRUMENTER: Number of indirect call site descriptors: 3
+BOLT-INSTRUMENTER: Number of indirect call target descriptors: 135
+BOLT-INSTRUMENTER: Number of function descriptors: 135
+BOLT-INSTRUMENTER: Number of branch counters: 646
+BOLT-INSTRUMENTER: Number of ST leaf node counters: 396
+BOLT-INSTRUMENTER: Number of direct call counters: 0
+BOLT-INSTRUMENTER: Total number of counters: 1042
+BOLT-INSTRUMENTER: Total size of counters: 8336 bytes (static alloc memory)
+BOLT-INSTRUMENTER: Total size of string table emitted: 1336 bytes in file
+BOLT-INSTRUMENTER: Total size of descriptors: 49704 bytes in file
+BOLT-INSTRUMENTER: Profile will be saved to file /results/work/uniform.fdata
+BOLT-INFO: 640 instructions were shortened
+BOLT-INFO: UCE removed 131 blocks and 11141 bytes of code
+BOLT-INFO: padding code to 0xa00000 to accommodate hot text
+BOLT-INFO: output linked against instrumentation runtime library, lib entry point is 0xa13550
+BOLT-INFO: clear procedure is 0xa12550
+BOLT-INFO: patched build-id (flipped first and last bits)
+BOLT-INFO: setting _end to 0xa158cc
+BOLT-INFO: setting __bolt_runtime_start to 0xa13550
+BOLT-INFO: setting __bolt_runtime_fini to 0xa135a0
+BOLT-INFO: setting __hot_start to 0x800000
+BOLT-INFO: setting __hot_end to 0x8133ba
+BOLT-INFO: runtime library finalization was hooked via DT_FINI, set to 0xa135a0
+BOLT-INFO: runtime library initialization was hooked via ELF Header Entry Point, set to 0xa13550
+BOLT-WARNING: debug info will be stripped from the binary. Use -update-debug-sections to keep it.

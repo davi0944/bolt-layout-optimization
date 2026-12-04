@@ -1,12 +1,12 @@
 {
   "repo": "davi0944/bolt-layout-optimization",
   "llvm_revision": "08c4bb56749a314ddfa966f3addc5b93a2a0c965",
-  "ci_run_id": 47269224924,
-  "ci_commit": "e20e3300618881e0d64dd180080d684f146bc5d1",
-  "status": "active",
-  "results_claimed": false,
+  "ci_run_id": 47271016118,
+  "ci_commit": "f1759a4201d7b0f3436d7533b18ad4c678cdda46",
+  "status": "validated; final report packaging in progress",
+  "results_claimed": true,
   "note": "Local Windows has no WSL distribution, Docker or active hypervisor; Linux Docker build and experiments run in GitHub Actions.",
-  "ci_job_id": 144827414071,
+  "ci_job_id": 144833341703,
   "report_builder": "scripts/build_report.py",
   "docx_requires_completed_results": true,
   "guard": "heavy-set >=80%, per-heavy-block >=25% of max",
@@ -15,7 +15,7 @@
   "local_python_syntax_checks": true,
   "baseline_build_steps": 2123,
   "last_observed_completed_steps": 2123,
-  "report_status": "builder ready; requires real results",
+  "report_status": "real measurements audited",
   "next_steps": [
     "finish stock build and patched build",
     "run experimental and no-op checks",
@@ -24,10 +24,13 @@
     "write measured conclusions and render Word report without headers/footers",
     "package patch, image, code and report"
   ],
-  "ci_status": "in_progress",
+  "ci_status": "success",
   "tool_build_optimization": "O0; workload O2",
   "resumed_date": "2026-12-04",
   "baseline_build_completed": true,
   "patched_build_completed": true,
-  "previous_failure": "run 4: disk exhausted during cache export after both binaries built"
+  "previous_failure": "run 4: disk exhausted during cache export after both binaries built",
+  "raw_samples": 132,
+  "verification_records": 55,
+  "layout_identity_pairs": 8
 }

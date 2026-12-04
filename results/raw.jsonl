@@ -1,0 +1,132 @@
+{"case": "skew", "variant": "stock", "wall_s": 0.06101897099998155, "verified": true}
+{"case": "skew", "variant": "budget", "wall_s": 0.061231380000009494, "verified": true}
+{"case": "skew", "variant": "budget", "wall_s": 0.06635875200001351, "verified": true}
+{"case": "skew", "variant": "budget", "wall_s": 0.08311193499997671, "verified": true}
+{"case": "skew", "variant": "stock", "wall_s": 0.09676361000001066, "verified": true}
+{"case": "skew", "variant": "stock", "wall_s": 0.060563837000017884, "verified": true}
+{"case": "skew", "variant": "stock", "wall_s": 0.060744499000009, "verified": true}
+{"case": "skew", "variant": "disabled", "wall_s": 0.06085038800000575, "verified": true}
+{"case": "skew", "variant": "budget", "wall_s": 0.060487512999998216, "verified": true}
+{"case": "skew", "variant": "stock", "wall_s": 0.06077941199998804, "verified": true}
+{"case": "skew", "variant": "disabled", "wall_s": 0.06056472899999221, "verified": true}
+{"case": "skew", "variant": "stock", "wall_s": 0.060496806999992714, "verified": true}
+{"case": "skew", "variant": "disabled", "wall_s": 0.06103947200000448, "verified": true}
+{"case": "skew", "variant": "budget", "wall_s": 0.06049414299999967, "verified": true}
+{"case": "skew", "variant": "budget", "wall_s": 0.06846867100000509, "verified": true}
+{"case": "skew", "variant": "budget", "wall_s": 0.09239609099998347, "verified": true}
+{"case": "skew", "variant": "disabled", "wall_s": 0.06021898999998143, "verified": true}
+{"case": "skew", "variant": "budget", "wall_s": 0.060026420000014014, "verified": true}
+{"case": "skew", "variant": "disabled", "wall_s": 0.06026539999999159, "verified": true}
+{"case": "skew", "variant": "stock", "wall_s": 0.060403035999996746, "verified": true}
+{"case": "skew", "variant": "disabled", "wall_s": 0.06070316699998557, "verified": true}
+{"case": "skew", "variant": "budget", "wall_s": 0.059754462000000785, "verified": true}
+{"case": "skew", "variant": "disabled", "wall_s": 0.060268172999997205, "verified": true}
+{"case": "skew", "variant": "disabled", "wall_s": 0.06039023700000712, "verified": true}
+{"case": "skew", "variant": "stock", "wall_s": 0.0605661820000023, "verified": true}
+{"case": "skew", "variant": "disabled", "wall_s": 0.06217443699998171, "verified": true}
+{"case": "skew", "variant": "budget", "wall_s": 0.062350741999978254, "verified": true}
+{"case": "skew", "variant": "stock", "wall_s": 0.08228915000000825, "verified": true}
+{"case": "skew", "variant": "stock", "wall_s": 0.07562264699998877, "verified": true}
+{"case": "skew", "variant": "budget", "wall_s": 0.060688615000003665, "verified": true}
+{"case": "skew", "variant": "disabled", "wall_s": 0.06105259200001001, "verified": true}
+{"case": "skew", "variant": "stock", "wall_s": 0.060534764000010455, "verified": true}
+{"case": "skew", "variant": "disabled", "wall_s": 0.06098281699999575, "verified": true}
+{"case": "uniform", "variant": "stock", "wall_s": 0.05823954499999218, "verified": true}
+{"case": "uniform", "variant": "budget", "wall_s": 0.05927228000001605, "verified": true}
+{"case": "uniform", "variant": "budget", "wall_s": 0.07299381100000346, "verified": true}
+{"case": "uniform", "variant": "budget", "wall_s": 0.05779587899999683, "verified": true}
+{"case": "uniform", "variant": "stock", "wall_s": 0.05820153900000946, "verified": true}
+{"case": "uniform", "variant": "stock", "wall_s": 0.05916071200002193, "verified": true}
+{"case": "uniform", "variant": "stock", "wall_s": 0.05927643600000465, "verified": true}
+{"case": "uniform", "variant": "disabled", "wall_s": 0.05918479799998977, "verified": true}
+{"case": "uniform", "variant": "budget", "wall_s": 0.058380298000002995, "verified": true}
+{"case": "uniform", "variant": "stock", "wall_s": 0.058604195000015125, "verified": true}
+{"case": "uniform", "variant": "disabled", "wall_s": 0.058286285999997745, "verified": true}
+{"case": "uniform", "variant": "stock", "wall_s": 0.05890207300001293, "verified": true}
+{"case": "uniform", "variant": "disabled", "wall_s": 0.05928105300000652, "verified": true}
+{"case": "uniform", "variant": "budget", "wall_s": 0.06755453400000988, "verified": true}
+{"case": "uniform", "variant": "budget", "wall_s": 0.058082799999993995, "verified": true}
+{"case": "uniform", "variant": "budget", "wall_s": 0.0589612020000061, "verified": true}
+{"case": "uniform", "variant": "disabled", "wall_s": 0.059126641000005975, "verified": true}
+{"case": "uniform", "variant": "budget", "wall_s": 0.05788520199999425, "verified": true}
+{"case": "uniform", "variant": "disabled", "wall_s": 0.06695107599998096, "verified": true}
+{"case": "uniform", "variant": "stock", "wall_s": 0.05807291100001066, "verified": true}
+{"case": "uniform", "variant": "disabled", "wall_s": 0.05831206900001007, "verified": true}
+{"case": "uniform", "variant": "budget", "wall_s": 0.057736744000010276, "verified": true}
+{"case": "uniform", "variant": "disabled", "wall_s": 0.05811670600002117, "verified": true}
+{"case": "uniform", "variant": "disabled", "wall_s": 0.057454679000016995, "verified": true}
+{"case": "uniform", "variant": "stock", "wall_s": 0.05750168000000144, "verified": true}
+{"case": "uniform", "variant": "disabled", "wall_s": 0.05747429899997769, "verified": true}
+{"case": "uniform", "variant": "budget", "wall_s": 0.05770349400000896, "verified": true}
+{"case": "uniform", "variant": "stock", "wall_s": 0.058071566999984725, "verified": true}
+{"case": "uniform", "variant": "stock", "wall_s": 0.05819316099999128, "verified": true}
+{"case": "uniform", "variant": "budget", "wall_s": 0.057580328000000236, "verified": true}
+{"case": "uniform", "variant": "disabled", "wall_s": 0.05743757400000504, "verified": true}
+{"case": "uniform", "variant": "stock", "wall_s": 0.05718822800000112, "verified": true}
+{"case": "uniform", "variant": "disabled", "wall_s": 0.05737448899998299, "verified": true}
+{"case": "single", "variant": "stock", "wall_s": 0.05663189200001284, "verified": true}
+{"case": "single", "variant": "budget", "wall_s": 0.05642519099998822, "verified": true}
+{"case": "single", "variant": "budget", "wall_s": 0.0561108579999825, "verified": true}
+{"case": "single", "variant": "budget", "wall_s": 0.05614344700001084, "verified": true}
+{"case": "single", "variant": "stock", "wall_s": 0.05601468399999021, "verified": true}
+{"case": "single", "variant": "stock", "wall_s": 0.05618631199999413, "verified": true}
+{"case": "single", "variant": "stock", "wall_s": 0.05617849000000774, "verified": true}
+{"case": "single", "variant": "disabled", "wall_s": 0.055994684000012285, "verified": true}
+{"case": "single", "variant": "budget", "wall_s": 0.05605266000000597, "verified": true}
+{"case": "single", "variant": "stock", "wall_s": 0.05671267300002114, "verified": true}
+{"case": "single", "variant": "disabled", "wall_s": 0.05663295400000834, "verified": true}
+{"case": "single", "variant": "stock", "wall_s": 0.05633829999999307, "verified": true}
+{"case": "single", "variant": "disabled", "wall_s": 0.056671802000010985, "verified": true}
+{"case": "single", "variant": "budget", "wall_s": 0.05649337399998444, "verified": true}
+{"case": "single", "variant": "budget", "wall_s": 0.05710910000001945, "verified": true}
+{"case": "single", "variant": "budget", "wall_s": 0.05650311800002328, "verified": true}
+{"case": "single", "variant": "disabled", "wall_s": 0.05699637999998686, "verified": true}
+{"case": "single", "variant": "budget", "wall_s": 0.05759957699999063, "verified": true}
+{"case": "single", "variant": "disabled", "wall_s": 0.05763643300002741, "verified": true}
+{"case": "single", "variant": "stock", "wall_s": 0.05756707899999469, "verified": true}
+{"case": "single", "variant": "disabled", "wall_s": 0.0574689709999916, "verified": true}
+{"case": "single", "variant": "budget", "wall_s": 0.057264934000016865, "verified": true}
+{"case": "single", "variant": "disabled", "wall_s": 0.057563092999998844, "verified": true}
+{"case": "single", "variant": "disabled", "wall_s": 0.05756898100000285, "verified": true}
+{"case": "single", "variant": "stock", "wall_s": 0.057684295000001384, "verified": true}
+{"case": "single", "variant": "disabled", "wall_s": 0.05770477600000845, "verified": true}
+{"case": "single", "variant": "budget", "wall_s": 0.05781992900000432, "verified": true}
+{"case": "single", "variant": "stock", "wall_s": 0.05773374900002182, "verified": true}
+{"case": "single", "variant": "stock", "wall_s": 0.0576527169999963, "verified": true}
+{"case": "single", "variant": "budget", "wall_s": 0.057898276999992504, "verified": true}
+{"case": "single", "variant": "disabled", "wall_s": 0.05809280900001568, "verified": true}
+{"case": "single", "variant": "stock", "wall_s": 0.058108602999993764, "verified": true}
+{"case": "single", "variant": "disabled", "wall_s": 0.057885196999990285, "verified": true}
+{"case": "shifted_uniform", "variant": "disabled", "wall_s": 0.057867821000002095, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "disabled", "wall_s": 0.05766472500002351, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "disabled", "wall_s": 0.05809710599999107, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "stock", "wall_s": 0.05770658800000206, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "budget", "wall_s": 0.057457062999986874, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "budget", "wall_s": 0.05765350900000499, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "stock", "wall_s": 0.0592171609999923, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "budget", "wall_s": 0.059273596000025464, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "stock", "wall_s": 0.059286995999997316, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "stock", "wall_s": 0.05907154199999809, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "stock", "wall_s": 0.05848575999999639, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "budget", "wall_s": 0.05955404799999542, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "budget", "wall_s": 0.06011076499999035, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "disabled", "wall_s": 0.05959652100000312, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "disabled", "wall_s": 0.059514749000015854, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "budget", "wall_s": 0.05915358600000786, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "disabled", "wall_s": 0.058761526000012054, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "disabled", "wall_s": 0.059130229999993844, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "stock", "wall_s": 0.05996396399999071, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "stock", "wall_s": 0.059569150000015725, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "stock", "wall_s": 0.05966828000001101, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "stock", "wall_s": 0.05891206199999033, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "disabled", "wall_s": 0.05963522000001831, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "disabled", "wall_s": 0.05807185800000525, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "budget", "wall_s": 0.05833663600000705, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "budget", "wall_s": 0.058351889999983086, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "budget", "wall_s": 0.05854272599998467, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "stock", "wall_s": 0.05933505800001626, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "stock", "wall_s": 0.058840744999997696, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "disabled", "wall_s": 0.05969937599999753, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "budget", "wall_s": 0.05897286399999757, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "disabled", "wall_s": 0.05853066800000306, "verified": true, "training_mode": 0, "execution_mode": 1}
+{"case": "shifted_uniform", "variant": "budget", "wall_s": 0.05844002199998499, "verified": true, "training_mode": 0, "execution_mode": 1}
