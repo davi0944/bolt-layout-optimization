@@ -34,7 +34,7 @@ jobs:
       - name: Run correctness and randomized timing experiments
         run: |
           mkdir -p results
-          docker run --rm -v "$PWD/results:/results" bolt-budget:course
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/results:/results" bolt-budget:course
       - name: Export runnable Docker image
         if: success()
         run: docker save bolt-budget:course | gzip -1 > bolt-budget-docker.tar.gz

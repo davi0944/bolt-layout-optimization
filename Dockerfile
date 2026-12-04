@@ -15,7 +15,7 @@ RUN cmake --build build --target llvm-bolt --parallel ${JOBS} && cp build/bin/ll
 
 FROM ubuntu:24.04
 ARG DEBIAN_FRONTEND=noninteractive
-RUN apt-get update && apt-get install -y --no-install-recommends clang lld python3 binutils ca-certificates libzstd1 zlib1g && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends clang lld python3 binutils gdb ca-certificates libzstd1 zlib1g && rm -rf /var/lib/apt/lists/*
 COPY --from=build /opt/bolt /opt/bolt
 COPY --from=build /opt/lib /opt/lib
 ENV PATH="/opt/bolt:${PATH}"

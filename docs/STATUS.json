@@ -1,12 +1,12 @@
 {
   "repo": "davi0944/bolt-layout-optimization",
   "llvm_revision": "08c4bb56749a314ddfa966f3addc5b93a2a0c965",
-  "ci_run_id": 47257566217,
-  "ci_commit": "8a34556bc422b4f67527129fb5993e0301f5d7a4",
+  "ci_run_id": 47269224924,
+  "ci_commit": "e20e3300618881e0d64dd180080d684f146bc5d1",
   "status": "active",
   "results_claimed": false,
   "note": "Local Windows has no WSL distribution, Docker or active hypervisor; Linux Docker build and experiments run in GitHub Actions.",
-  "ci_job_id": 144788630156,
+  "ci_job_id": 144827414071,
   "report_builder": "scripts/build_report.py",
   "docx_requires_completed_results": true,
   "guard": "heavy-set >=80%, per-heavy-block >=25% of max",
@@ -14,7 +14,7 @@
   "local_diff_whitespace_check": true,
   "local_python_syntax_checks": true,
   "baseline_build_steps": 2123,
-  "last_observed_completed_steps": 1377,
+  "last_observed_completed_steps": 2123,
   "report_status": "builder ready; requires real results",
   "next_steps": [
     "finish stock build and patched build",
@@ -26,5 +26,8 @@
   ],
   "ci_status": "in_progress",
   "tool_build_optimization": "O0; workload O2",
-  "resumed_date": "2026-12-04"
+  "resumed_date": "2026-12-04",
+  "baseline_build_completed": true,
+  "patched_build_completed": true,
+  "previous_failure": "run 4: disk exhausted during cache export after both binaries built"
 }
