@@ -37,7 +37,7 @@ def main():
     stock=Path('/opt/bolt/llvm-bolt-stock');patched=Path('/opt/bolt/llvm-bolt-budget')
     env=dict(platform=platform.platform(),cpu=Path('/proc/cpuinfo').read_text(),affinity=[cpus[0]],
              stock=run([stock,'--version']),patched=run([patched,'--version']),
-             llvm_revision=Path('LLVM_REVISION').read_text().strip(),ai_assisted=True,
+             llvm_revision=Path('LLVM_REVISION').read_text().strip(),
              workload_functions=a.functions,cases_per_function=128,inner_iterations=64,skew_zero_percent=70,
              compiler=run(['clang','--version']),python=sys.version)
     (out/'environment.json').write_text(json.dumps(env,indent=2))

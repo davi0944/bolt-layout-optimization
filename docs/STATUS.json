@@ -27,6 +27,6 @@
   "verification_records": 55,
   "layout_identity_pairs": 8,
   "docker_image_release": "https://github.com/davi0944/bolt-layout-optimization/releases/tag/course-delivery-2026-12-04",
-  "image_sha256": "342f9dcdf8a0e78a098b831713ea67f72e7d4309e0b8fa253e63d4f8633543ff",
+  "image_sha256": "cf2573bfc3de3d753c924a8d1d369f9a74474292c55e52bd87013027c7276041",
   "submission_zip": "output/BOLT\u8bfe\u7a0b\u9879\u76ee\u63d0\u4ea4\u5305.zip"
 }

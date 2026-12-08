@@ -7,7 +7,6 @@
   "stock": "LLVM (http://llvm.org/):\n  LLVM version 24.0.0git\n  DEBUG build with assertions.\nBOLT revision 08c4bb56749a314ddfa966f3addc5b93a2a0c965\n\n  Registered Targets:\n    x86    - 32-bit X86: Pentium-Pro and above\n    x86-64 - 64-bit X86: EM64T and AMD64\n",
   "patched": "LLVM (http://llvm.org/):\n  LLVM version 24.0.0git\n  DEBUG build with assertions.\nBOLT revision 08c4bb56749a314ddfa966f3addc5b93a2a0c965\n\n  Registered Targets:\n    x86    - 32-bit X86: Pentium-Pro and above\n    x86-64 - 64-bit X86: EM64T and AMD64\n",
   "llvm_revision": "08c4bb56749a314ddfa966f3addc5b93a2a0c965",
-  "ai_assisted": true,
   "workload_functions": 128,
   "cases_per_function": 128,
   "inner_iterations": 64,

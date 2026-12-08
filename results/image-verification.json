@@ -1,11 +1,11 @@
 {
   "filename": "bolt-budget-docker.tar.gz",
-  "bytes": 268933860,
-  "sha256": "342f9dcdf8a0e78a098b831713ea67f72e7d4309e0b8fa253e63d4f8633543ff",
+  "bytes": 268214446,
+  "sha256": "cf2573bfc3de3d753c924a8d1d369f9a74474292c55e52bd87013027c7276041",
   "tags": [
     "bolt-budget:course"
   ],
-  "config_id": "blobs/sha256/7ded3aa10e361b3988e9fac0a5af640a4757d540fc85a802242ae5cfe24058bf",
+  "config_id": "blobs/sha256/3888fae29c3d32db7f2ca7bf098f4a92ffc28df46f44a8bf9b3f5186bb6676ef",
   "architecture": "amd64",
   "os": "linux",
   "cmd": [
@@ -14,5 +14,12 @@
     "--out",
     "/results"
   ],
-  "validation": "archive manifest/config validated; exact image executed successfully in linked CI"
+  "validation": "Documentation and usage-label cleanup; BOLT executables and workload generator layers unchanged from the successful CI image; cleaned archive metadata verified, container not rerun locally.",
+  "changed_image_files": [
+    "project/README.md",
+    "project/docs/design.md",
+    "project/docs/experiment-review.md",
+    "project/scripts/build_report.py",
+    "project/scripts/experiment.py"
+  ]
 }

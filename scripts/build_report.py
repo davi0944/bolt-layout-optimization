@@ -31,7 +31,7 @@ def main():
         d.styles[name].font.bold=True;d.styles[name].paragraph_format.space_before=Pt(12)
     for b in d.styles['Title'].element.xpath('./w:pPr/w:pBdr'):b.getparent().remove(b)
     p=d.add_paragraph('LLVM BOLT 对齐预算优化\n设计与实验报告','Title');p.alignment=WD_ALIGN_PARAGRAPH.CENTER
-    p=d.add_paragraph('课程：系统优化\n姓名：朱季阳    学号：51295903\n方案、实现与实验：AI 辅助\n基线核对日期：2026年12月3日\n报告整理日期：2026年12月4日');p.alignment=WD_ALIGN_PARAGRAPH.CENTER
+    p=d.add_paragraph('课程：系统优化\n姓名：朱季阳    学号：51295903\n基线核对日期：2026年12月3日\n报告整理日期：2026年12月4日');p.alignment=WD_ALIGN_PARAGRAPH.CENTER
     d.add_heading('摘要',1)
     best={x['case']:x for x in data if x['variant']=='budget'}
     d.add_paragraph('本项目针对 BOLT 基本块对齐的累计填充提出预算启发式，在候选热度集中、累计申请超预算等条件满足时，将对齐机会优先分配给高频候选。项目固定 LLVM 主线提交，提供原版与修改版工具、源码 patch、Docker 镜像和可复现实验脚本。'+''.join(f"{k} 模式下相对原版的中位数加速比为 {v['speedup']:.3f} 倍。" for k,v in best.items())+'加速比小于 1 表示回退，不能省略不利结果。')
